@@ -3,6 +3,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { CollegeTable } from "@/components/collegentic/CollegeTable";
 import { TodaysPriorities } from "@/components/collegentic/TodaysPriorities";
 import { ConflictAlerts } from "@/components/collegentic/ConflictAlerts";
+import { UpcomingDeadlines } from "@/components/collegentic/UpcomingDeadlines";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { deleteCollege, getColleges, getRequirements, getTasks } from "@/lib/api";
@@ -60,6 +61,12 @@ export function Dashboard() {
           <ConflictAlerts collegeName={(id) => collegeNameById[id] ?? id} />
         )}
       </div>
+
+      {colleges !== null && colleges.length > 0 && (
+        <div className="mb-6">
+          <UpcomingDeadlines colleges={colleges} />
+        </div>
+      )}
 
       {error && (
         <Card className="border-destructive/40">
