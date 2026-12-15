@@ -102,6 +102,25 @@ async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json();
 }
 
+/** Downloads every upcoming deadline as an .ics calendar file. Uses fetch
+ * + a blob link instead of a plain <a href>, because the backend needs the
+ * X-User-Id header and a normal link can't send one. */
+export async function downloadCalendar(reminders: string, includeTasks = true): Promise<void> {
+  const params = new URLSearchParams({ reminders, include_tasks: String(includeTasks) });
+  const res = await fetch(`/api/calendar.ics?${params}`, {
+    headers: { "X-User-Id": getUserId() },
+  });
+  if (!res.ok) throw new ApiError(res.statusText, res.status);
+  const url = URL.createObjectURL(await res.blob());
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "collegentic-deadlines.ics";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
 export function getColleges(): Promise<College[]> {
   return apiFetch("/api/colleges");
 }
