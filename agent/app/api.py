@@ -43,7 +43,7 @@ import time
 from datetime import datetime
 from typing import Literal
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 from google.adk.runners import InMemoryRunner
 from google.genai import types
 from pydantic import BaseModel, ConfigDict
@@ -68,6 +68,7 @@ from app.schemas import (
 )
 from app.sub_agents.task_planning_agent import task_planning_pipeline
 from app.tools import firestore_tools as ft
+from app.tools.calendar_export import build_ics, collect_events, parse_reminder_days
 from app.tools.essay_matching import recompute_essay_matches
 from app.tools.grammar_check import check_grammar
 from app.tools.scoring import (
@@ -309,6 +310,29 @@ def list_tasks(
         college.id: college for college in ft.get_tracked_colleges(user_id)
     }
     return [_dump_task(task, _effective_deadline(task, colleges_by_id)) for task in tasks]
+
+
+@router.get("/calendar.ics")
+def export_calendar(
+    reminders: str | None = None,
+    include_tasks: bool = True,
+    user_id: str = Depends(require_user_id),
+) -> Response:
+    """Every upcoming deadline as an .ics file for Google/Apple/Outlook
+    calendars. `reminders` is a comma-separated list of days before each
+    deadline (default "7,1"; "none" for no alarms). See
+    app/tools/calendar_export.py for the format details."""
+    colleges = ft.get_tracked_colleges(user_id)
+    tasks = ft.get_tasks(user_id) if include_tasks else []
+    events = collect_events(colleges, tasks, include_tasks=include_tasks)
+    ics = build_ics(events, parse_reminder_days(reminders))
+    return Response(
+        content=ics,
+        media_type="text/calendar; charset=utf-8",
+        headers={
+            "Content-Disposition": 'attachment; filename="collegentic-deadlines.ics"'
+        },
+    )
 
 
 @router.post("/tasks/replan")
