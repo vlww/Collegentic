@@ -82,10 +82,11 @@ Rules:
   60-180, requesting a recommendation 10-20, most admin tasks are short)."""
 
 
-def _fallback_task(requirement: dict[str, Any], short_name: str) -> dict[str, Any]:
+def _fallback_task(requirement: dict[str, Any], short_name: str, number: int | None = None) -> dict[str, Any]:
     req_type = requirement["type"]
+    suffix = f" {number}" if number else ""
     return {
-        "title": f"{short_name} {_DEFAULT_TITLE[req_type]}",
+        "title": f"{short_name} {_DEFAULT_TITLE[req_type]}{suffix}",
         "description": _DEFAULT_DESCRIPTION[req_type],
         "estimatedMinutes": _DEFAULT_MINUTES[req_type],
     }
@@ -131,9 +132,17 @@ def plan_tasks(college: dict[str, Any], requirements: list[dict[str, Any]]) -> d
         except llm.RECOVERABLE:
             planned = {}
 
+    # Number rule-based titles when a college has several of one type
+    # ("Rice Essay 1", "Rice Essay 2").
+    type_counts: dict[str, int] = {}
+    for r in actionable:
+        type_counts[r["type"]] = type_counts.get(r["type"], 0) + 1
+    seen_types: dict[str, int] = {}
     tasks = []
     for requirement in actionable:
-        task = planned.get(requirement["id"]) or _fallback_task(requirement, short_name)
+        seen_types[requirement["type"]] = seen_types.get(requirement["type"], 0) + 1
+        number = seen_types[requirement["type"]] if type_counts[requirement["type"]] > 1 else None
+        task = planned.get(requirement["id"]) or _fallback_task(requirement, short_name, number)
         tasks.append(
             {
                 **task,

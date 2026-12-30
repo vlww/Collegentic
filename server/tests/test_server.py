@@ -119,6 +119,12 @@ def test_plan_without_ai_makes_one_task_per_actionable_requirement():
     assert plan["tasks"][0]["title"] == "Rice Essay"
 
 
+def test_plan_fallback_numbers_repeated_types():
+    reqs = REQUIREMENTS + [{"id": "r4", "type": "essay", "description": "Another essay.", "required": False}]
+    plan = planning.plan_tasks({"name": "Rice University", "shortName": "Rice"}, reqs)
+    assert [t["title"] for t in plan["tasks"]] == ["Rice Essay 1", "Rice Recommendations", "Rice Essay 2"]
+
+
 def test_plan_keeps_ai_titles_and_fills_gaps(monkeypatch):
     fake_tool(
         monkeypatch,
