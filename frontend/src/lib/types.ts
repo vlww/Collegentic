@@ -1,6 +1,5 @@
-/** Mirrors agent/app/schemas.py — kept in sync by hand for now (no shared
- * codegen yet). Field names are camelCase to match the FirestoreModel
- * alias_generator, so these map 1:1 onto API JSON responses. */
+/** The shapes of everything Collegentic stores in the student's browser
+ * (see lib/store.ts). */
 
 export type ConfidenceLevel = "high" | "medium" | "low";
 
@@ -35,6 +34,10 @@ export type CollegeStatus = "Planning" | "InProgress" | "Ready" | "Submitted";
 export interface College {
   id: string;
   name: string;
+  /** What students call it ("Georgia Tech"), used in task titles. */
+  shortName?: string;
+  /** Main website domain, e.g. "gatech.edu". */
+  website?: string | null;
   aliases: string[];
   applicationType: "CommonApp" | "Coalition" | "Direct" | null;
   schoolColors: SchoolColors;
@@ -44,25 +47,15 @@ export interface College {
   readiness: Readiness;
   priority: number;
   lastResearchedAt: string | null;
-  /** True while this college's own per-college research pass is actively
-   * running (see agent/app/schemas.py's College.researching) — an empty
-   * cell on a row with this true is still being looked for, not confirmed
-   * absent, so CollegeTable shows a loading spinner there instead of "-". */
+  /** True while this college is being researched: an empty cell on its
+   * row is still being looked for, so CollegeTable shows a spinner. */
   researching: boolean;
-  /** Which one field is being actively looked for right now, while
-   * researching is true — "logo", "ea", "ed", "rd", "financialAid",
-   * "requirements", or null. See agent/app/schemas.py's
-   * College.research_stage — this is what lets CollegeTable show exactly
-   * ONE loading spinner at a time, in order, rather than every empty cell
-   * spinning together. */
+  /** "requirements" while research is running, otherwise null. */
   researchStage: string | null;
 }
 
-/** Mirrors agent/app/schemas.py's PipelineProgress — polled while a
- * research submission is in flight to drive the Colleges page's progress
- * bar. `null` when no run has ever started for this account. No
- * `startedAt`/ETA: colleges are researched concurrently now, so there's no
- * single consistent per-college pace to extrapolate a time estimate from. */
+/** Progress of the latest "add colleges" run, shown on the Colleges page.
+ * Null when nothing has run yet. */
 export interface PipelineProgress {
   totalColleges: number;
   completedColleges: number;
@@ -98,6 +91,8 @@ export interface Requirement {
   needsVerification: boolean;
   sourceIds: string[];
   studentNotes: string | null;
+  /** For recommendation requirements: how many letters it covers. */
+  recommendationCount?: number | null;
 }
 
 export interface ResearchSource {
@@ -220,8 +215,7 @@ export type RecommendationStatus = "NotRequested" | "Requested" | "Submitted";
 
 /** Sentinel inside `collegeIds` meaning "every college I'm tracking" — the
  * My Progress recommenders table's "All" option, resolved dynamically
- * against the current college list rather than a frozen snapshot. Mirrors
- * app/schemas.py's RECOMMENDATION_ALL_COLLEGES. */
+ * against the current college list rather than a frozen snapshot.  */
 export const RECOMMENDATION_ALL_COLLEGES = "ALL";
 
 export interface Recommendation {
@@ -234,7 +228,7 @@ export interface Recommendation {
 }
 
 /** A single grammar/spelling/punctuation mistake flagged by the Essay
- * Editor's grammar check (agent/app/tools/grammar_check.py) — `original` is
+ * Editor's grammar check (server/app/grammar.py) — `original` is
  * always a verbatim substring of the essay text it was checked against, so
  * the frontend can locate and highlight it by literal string match. */
 export interface GrammarIssue {
