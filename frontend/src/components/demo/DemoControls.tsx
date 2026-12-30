@@ -34,7 +34,7 @@ export function DemoBar() {
     return (
       <div className="flex items-center justify-center gap-3 bg-orange-tint px-4 py-1.5 text-sm text-orange border-b border-orange/20">
         <Sparkles className="h-4 w-4 shrink-0" />
-        <span>You're exploring a demo student. Nothing here is real.</span>
+        <span>You're exploring a demo student.</span>
         <Button
           variant="ghost"
           size="sm"

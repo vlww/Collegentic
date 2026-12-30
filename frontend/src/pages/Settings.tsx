@@ -60,7 +60,7 @@ export function Settings() {
                 Demo Mode
               </Badge>
               <p className="text-sm text-muted-foreground">
-                You're viewing a pre-built fictional profile, nothing here is real.
+                You're viewing a pre-built fictional profile.
               </p>
             </div>
             <Button variant="outline" size="sm" onClick={handleExitDemo}>
