@@ -1,0 +1,20 @@
+# Render Blueprint for Collegentic's API server (server/).
+# New > Blueprint in the Render dashboard, pick this repo, then paste your
+# ANTHROPIC_API_KEY when asked.
+services:
+  - type: web
+    name: collegentic-api
+    runtime: python
+    rootDir: server
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
