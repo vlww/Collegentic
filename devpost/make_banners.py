@@ -1,11 +1,11 @@
-"""Render Collegentic Devpost section banners as looping GIFs.
+"""Render Collegentic's Devpost banners (looping GIFs) and the pipeline diagram (PNG).
 
-Style follows the app: navy structure, orange for highlights, the Maintanker
-display face for titles, Inter for text, and the blueprint grid from the
-architecture diagrams. The loop animates a research-style progress bar.
+Style matches the app itself: the light page background, navy section bars,
+orange highlights, and the app's page-title font (Maintanker, always in
+uppercase). Maintanker has no usable digits or "&", so those are set in
+Inter. Run:  python make_banners.py [name-filter ...]
 """
 import base64
-import math
 import subprocess
 import sys
 from pathlib import Path
@@ -13,9 +13,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).parent
-FRAMES = ROOT / "frames"
-OUT = ROOT / "out"
-N_FRAMES = 40
+FRAMES = Path("/tmp/collegentic-frames")
+N_FRAMES = 36
 FPS = 12
 
 
@@ -27,11 +26,11 @@ LOGO = data_uri(ROOT / "logo.png", "image/png")
 FONT = data_uri(ROOT / "Maintanker.ttf", "font/ttf")
 
 NAVY = "#06234C"
-NAVY_DEEP = "#04193A"
 ORANGE = "#FD6302"
-ORANGE_SOFT = "#FFB27A"
-INK_SOFT = "#B9C7DD"
-SUCCESS = "#3FA873"
+TINT = "#FEE6D6"
+BG = "#F6F7FA"
+INK = "#3A4A63"
+MUTED = "#7D8AA0"
 
 BASE_CSS = f"""
 @font-face {{ font-family: 'Maintanker'; src: url('{FONT}') format('truetype'); }}
@@ -39,241 +38,325 @@ BASE_CSS = f"""
 html, body {{ width: var(--w); height: var(--h); overflow: hidden; font-family: 'Inter', sans-serif; }}
 body {{
   background:
-    radial-gradient(ellipse 560px 320px at 85% 40%, rgba(253,99,2,.13), transparent 70%),
-    linear-gradient(rgba(120,150,200,.09) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(90deg, rgba(120,150,200,.09) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(180deg, {NAVY} 0%, {NAVY_DEEP} 100%);
+    radial-gradient(ellipse 520px 300px at 82% 30%, rgba(253,99,2,.08), transparent 70%),
+    linear-gradient(rgba(6,35,76,.045) 1px, transparent 1px) 0 0 / 36px 36px,
+    linear-gradient(90deg, rgba(6,35,76,.045) 1px, transparent 1px) 0 0 / 36px 36px,
+    {BG};
+  position: relative;
 }}
-.brand {{ display: flex; align-items: center; gap: 12px; color: #fff; }}
-.brand img {{ width: 38px; height: 38px; border-radius: 8px; }}
-.brand .name {{ font-family: 'Maintanker'; font-size: 24px; letter-spacing: .02em; }}
-.pill {{ margin-left: 6px; padding: 3px 12px; border: 1.5px solid rgba(253,99,2,.7); border-radius: 999px;
-  color: {ORANGE_SOFT}; font-size: 14px; font-weight: 600; letter-spacing: .08em; }}
-.bar {{ position: absolute; left: 64px; right: 64px; bottom: 26px; height: 8px; border-radius: 99px;
-  background: rgba(255,255,255,.10); overflow: hidden; }}
-.bar i {{ display: block; height: 100%; width: calc(var(--fill) * 100%); border-radius: 99px;
-  background: linear-gradient(90deg, {ORANGE}, {ORANGE_SOFT}); box-shadow: 0 0 14px rgba(253,99,2,.6); }}
-.barlabel {{ position: absolute; right: 64px; bottom: 40px; font: 600 13px 'Inter'; color: {INK_SOFT};
-  letter-spacing: .06em; text-transform: uppercase; }}
-.barlabel b {{ color: {ORANGE_SOFT}; }}
+.mt {{ font-family: 'Maintanker'; font-weight: normal; text-transform: uppercase; letter-spacing: .01em; }}
+.o {{ color: {ORANGE}; }}
+.amp {{ font-family: 'Inter'; font-weight: 800; font-size: .74em; color: {MUTED}; text-transform: none; }}
+.brand {{ display: flex; align-items: center; gap: 12px; }}
+.brand img {{ width: 44px; height: 44px; object-fit: contain; }}
+.brand .name {{ font-size: 30px; color: {NAVY}; line-height: 1; }}
+.pill {{ margin-left: 4px; padding: 3px 12px; border: 2px solid {ORANGE}; border-radius: 999px;
+  color: {ORANGE}; font: 700 14px 'Inter'; letter-spacing: .06em; background: #fff; }}
+.band {{ position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: {NAVY};
+  display: flex; align-items: center; gap: 18px; padding: 0 48px; }}
+.band .lbl {{ color: #fff; font: 700 13px 'Inter'; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }}
+.band .track {{ flex: 1; height: 8px; border-radius: 99px; background: rgba(255,255,255,.16); overflow: hidden; }}
+.band .track i {{ display: block; height: 100%; width: calc(var(--fill) * 100%); background: {ORANGE}; border-radius: 99px; }}
+.band .pct {{ color: {TINT}; font: 700 13px 'Inter'; width: 44px; text-align: right; }}
+"""
+
+ANIM_JS = """
+window.setT = (t) => {
+  const r = document.documentElement.style;
+  const fill = Math.min(1, t / 0.78);
+  r.setProperty('--fill', fill);
+  const p = document.querySelector('.pct'); if (p) p.textContent = Math.round(fill * 100) + '%';
+  document.querySelectorAll('[data-at]').forEach(el => {
+    el.style.opacity = fill >= parseFloat(el.dataset.at) ? 1 : 0.15;
+  });
+};
 """
 
 SECTION_TMPL = """<!doctype html><html><head><meta charset="utf-8"><style>
 {base}
-.left {{ position: absolute; left: 64px; top: 46px; width: 800px; }}
-h1 {{ font-family: 'Maintanker'; font-weight: normal; font-size: 74px; line-height: 1.02; color: #fff; margin-top: 20px; letter-spacing: .01em; }}
-h1 .o {{ color: {orange}; }}
-h1 .amp {{ font-family: 'Inter'; font-weight: 800; font-size: .8em; color: {ink}; }}
-h2 {{ font-weight: 500; font-size: 23px; color: {ink}; margin-top: 10px; }}
-.art {{ position: absolute; right: 74px; top: 34px; width: 280px; height: 200px; }}
-.art svg {{ width: 100%; height: 100%; overflow: visible; }}
+.left {{ position: absolute; left: 48px; top: 30px; width: 820px; }}
+h1 {{ font-size: {size}px; line-height: .98; color: {navy}; margin-top: 18px; }}
+h2 {{ font: 500 21px 'Inter'; color: {ink}; margin-top: 10px; }}
+.art {{ position: absolute; right: 64px; top: 22px; width: 250px; height: 200px; }}
+.art::before {{ content: ''; position: absolute; inset: 10px 20px; border-radius: 50%; background: {tint}; opacity: .55; }}
+.art svg {{ position: relative; width: 100%; height: 100%; overflow: visible; }}
 </style></head><body>
 <div class="left">
-  <div class="brand"><img src="{logo}"><span class="name">Collegentic</span><span class="pill">{num}</span></div>
-  <h1>{title}</h1>
+  <div class="brand"><img src="{logo}"><span class="name mt">Collegentic</span><span class="pill">{num}</span></div>
+  <h1 class="mt">{title}</h1>
   <h2>{subtitle}</h2>
 </div>
 <div class="art">{svg}</div>
-<div class="barlabel">{barlabel} <b class="pct"></b></div>
-<div class="bar"><i></i></div>
-<script>
-window.setT = (t) => {{
-  const r = document.documentElement.style;
-  r.setProperty('--t', t);
-  const fill = Math.min(1, t / 0.8);
-  r.setProperty('--fill', fill);
-  document.querySelector('.pct').textContent = Math.round(fill * 100) + '%';
-  document.querySelectorAll('[data-at]').forEach(el => {{
-    el.style.opacity = fill >= parseFloat(el.dataset.at) ? 1 : 0.18;
-  }});
-}};
-</script>
+<div class="band"><span class="lbl">{barlabel}</span><span class="track"><i></i></span><span class="pct"></span></div>
+<script>{js}</script>
 </body></html>"""
 
-S = f'fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"'
-SO = f'fill="none" stroke="{ORANGE}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"'
-SS = f'fill="none" stroke="{INK_SOFT}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"'
+N = f'fill="none" stroke="{NAVY}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"'
+NS = f'fill="none" stroke="{NAVY}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".45"'
+O = f'fill="none" stroke="{ORANGE}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"'
+W = 'fill="#fff"'
 
 ICONS = {
-    # stacked application folders with checks appearing
-    "folders": f"""<svg viewBox="0 0 280 200">
-      <rect x="40" y="20" width="200" height="44" rx="10" {SS}/><rect x="40" y="78" width="200" height="44" rx="10" {SS}/><rect x="40" y="136" width="200" height="44" rx="10" {SS}/>
-      <path d="M62 42 H170 M62 100 H150 M62 158 H180" {S}/>
-      <path data-at=".3" d="M202 40 l8 8 l14 -16" {SO}/><path data-at=".6" d="M202 98 l8 8 l14 -16" {SO}/><path data-at=".95" d="M202 156 l8 8 l14 -16" {SO}/>
+    "bulb": f"""<svg viewBox="0 0 250 200">
+      <path d="M125 16 a58 58 0 0 1 34 105 V140 H91 V121 a58 58 0 0 1 34 -105 Z" {W} {N}/>
+      <path d="M97 160 H153 M108 180 H142" {N}/>
+      <path d="M108 78 l17 17 l17 -17 M125 95 V128" {O}/>
+      <path data-at=".3" d="M40 60 l-16 -8 M40 96 H22 M210 60 l16 -8 M210 96 H228" {O}/>
     </svg>""",
-    "tabs": f"""<svg viewBox="0 0 280 200">
-      <rect x="20" y="40" width="240" height="150" rx="12" {S}/>
-      <path d="M20 70 H260" {SS}/>
-      <path d="M30 40 v-18 h50 v18 M86 40 v-18 h50 v18 M142 40 v-18 h50 v18 M198 40 v-18 h50 v18" {SS}/>
-      <path d="M48 100 H140 M48 124 H200 M48 148 H120" {SS}/>
-      <circle cx="214" cy="140" r="26" {SO}/><path d="M214 126 v16 l10 8" {SO}/>
+    "tabs": f"""<svg viewBox="0 0 250 200">
+      <rect x="18" y="44" width="214" height="140" rx="12" {W} {N}/>
+      <path d="M18 72 H232" {NS}/>
+      <path d="M28 44 v-18 h44 v18 M78 44 v-18 h44 v18 M128 44 v-18 h44 v18 M178 44 v-18 h44 v18" {N}/>
+      <path d="M42 100 H130 M42 124 H170 M42 148 H110" {NS}/>
+      <circle cx="186" cy="140" r="26" {W} {O}/><path d="M186 126 v16 l10 8" {O}/>
     </svg>""",
-    "flow": f"""<svg viewBox="0 0 280 200">
-      <rect x="10" y="20" width="76" height="46" rx="10" {S}/><rect x="102" y="20" width="76" height="46" rx="10" {S}/><rect x="194" y="20" width="76" height="46" rx="10" {S}/>
-      <path d="M86 43 H102 M178 43 H194" {SS}/>
-      <path d="M232 66 V100 H48 V134" {SS}/>
-      <rect x="10" y="134" width="260" height="50" rx="12" {SO}/>
-      <path d="M34 159 H120" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle data-at=".9" cx="244" cy="159" r="9" fill="{ORANGE}"/>
+    "flow": f"""<svg viewBox="0 0 250 200">
+      <rect x="8" y="22" width="66" height="44" rx="10" {W} {N}/><rect x="92" y="22" width="66" height="44" rx="10" {W} {N}/><rect x="176" y="22" width="66" height="44" rx="10" {W} {N}/>
+      <path d="M74 44 H92 M158 44 H176" {N}/>
+      <path d="M209 66 V100 H40 V130" {NS}/>
+      <rect x="8" y="130" width="234" height="50" rx="12" {W} {O}/>
+      <path d="M30 155 H120" {N}/><circle data-at=".9" cx="218" cy="155" r="10" fill="{ORANGE}"/>
     </svg>""",
-    "agents": f"""<svg viewBox="0 0 280 200">
-      <circle cx="140" cy="44" r="28" {SO}/><path d="M128 44 h24 M140 32 v24" {SO}/>
-      <path d="M140 72 V96 M60 96 H220 M60 96 V120 M140 96 V120 M220 96 V120" {SS}/>
-      <rect data-at=".25" x="24" y="120" width="72" height="56" rx="12" {S}/><rect data-at=".5" x="104" y="120" width="72" height="56" rx="12" {S}/><rect data-at=".75" x="184" y="120" width="72" height="56" rx="12" {S}/>
+    "agents": f"""<svg viewBox="0 0 250 200">
+      <rect x="95" y="14" width="60" height="50" rx="12" {W} {O}/><circle cx="114" cy="38" r="4" fill="{ORANGE}"/><circle cx="136" cy="38" r="4" fill="{ORANGE}"/>
+      <path d="M125 64 V88 M45 88 H205 M45 88 V112 M125 88 V112 M205 88 V112" {NS}/>
+      <rect data-at=".25" x="12" y="112" width="66" height="60" rx="12" {W} {N}/><rect data-at=".5" x="92" y="112" width="66" height="60" rx="12" {W} {N}/><rect data-at=".75" x="172" y="112" width="66" height="60" rx="12" {W} {N}/>
+      <path data-at=".25" d="M30 142 l8 8 l14 -16" {O}/><path data-at=".5" d="M110 142 l8 8 l14 -16" {O}/><path data-at=".75" d="M190 142 l8 8 l14 -16" {O}/>
     </svg>""",
-    "stack": f"""<svg viewBox="0 0 280 200">
-      <path d="M140 20 L250 64 L140 108 L30 64 Z" {SO}/>
-      <path d="M30 100 L140 144 L250 100" {S}/>
-      <path d="M30 136 L140 180 L250 136" {SS}/>
+    "map": f"""<svg viewBox="0 0 250 200">
+      <path d="M50 50 L125 100 L200 40 M50 50 L70 160 L125 100 L190 160 M200 40 L190 160" {NS}/>
+      <circle cx="50" cy="50" r="16" {W} {N}/><circle cx="200" cy="40" r="16" {W} {N}/>
+      <circle cx="70" cy="160" r="16" {W} {N}/><circle cx="190" cy="160" r="16" {W} {N}/>
+      <circle cx="125" cy="100" r="24" fill="{ORANGE}"/><path d="M114 100 H136 M114 92 H136 M114 108 H130" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
     </svg>""",
-    "source": f"""<svg viewBox="0 0 280 200">
-      <rect x="30" y="20" width="150" height="170" rx="12" {S}/>
-      <path d="M54 54 H156 M54 80 H140 M54 106 H150 M54 132 H120" {SS}/>
-      <circle cx="196" cy="118" r="44" {SO}/><path d="M228 150 L262 184" {SO}/>
-      <path d="M180 118 l10 10 l20 -22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    "shield": f"""<svg viewBox="0 0 250 200">
+      <path d="M125 14 L196 40 V96 C196 140 164 170 125 186 C86 170 54 140 54 96 V40 Z" {W} {N}/>
+      <rect x="100" y="90" width="50" height="40" rx="8" {O}/><path d="M108 90 V78 a17 17 0 0 1 34 0 V90" {O}/>
+      <circle data-at=".6" cx="125" cy="110" r="5" fill="{ORANGE}"/>
     </svg>""",
-    "tests": f"""<svg viewBox="0 0 280 200">
-      <rect x="30" y="16" width="220" height="172" rx="14" {S}/>
-      <g data-at=".2"><path d="M56 54 l10 10 l18 -20" {SO}/><path d="M104 54 H220" {SS}/></g>
-      <g data-at=".45"><path d="M56 96 l10 10 l18 -20" {SO}/><path d="M104 96 H200" {SS}/></g>
-      <g data-at=".7"><path d="M56 138 l10 10 l18 -20" {SO}/><path d="M104 138 H212" {SS}/></g>
+    "growth": f"""<svg viewBox="0 0 250 200">
+      <path d="M20 184 H232" {N}/>
+      <rect data-at=".15" x="34" y="134" width="34" height="50" rx="6" {W} {N}/>
+      <rect data-at=".4" x="88" y="104" width="34" height="80" rx="6" {W} {N}/>
+      <rect data-at=".65" x="142" y="70" width="34" height="114" rx="6" {W} {N}/>
+      <path d="M40 112 L104 74 L158 46 L214 18" {O}/><path d="M188 16 H216 V44" {O}/>
     </svg>""",
-    "access": f"""<svg viewBox="0 0 280 200">
-      <circle cx="140" cy="100" r="88" {S}/>
-      <circle cx="140" cy="48" r="13" fill="{ORANGE}"/>
-      <path d="M84 76 H196 M140 76 V124 L110 168 M140 124 L170 168" {SO}/>
+    "next": f"""<svg viewBox="0 0 250 200">
+      <path d="M20 168 H230" {NS}/>
+      <circle data-at=".2" cx="50" cy="168" r="12" {W} {N}/><circle data-at=".45" cx="118" cy="168" r="12" {W} {N}/><circle data-at=".7" cx="186" cy="168" r="12" {W} {N}/>
+      <path d="M50 154 L118 108 L186 70 L226 26" {O}/><path d="M198 22 H228 V52" {O}/>
     </svg>""",
-    "bulb": f"""<svg viewBox="0 0 280 200">
-      <path d="M140 14 a64 64 0 0 1 38 116 V152 H102 V130 a64 64 0 0 1 38 -116 Z" {S}/>
-      <path d="M110 172 H170 M122 190 H158" {S}/>
-      <path d="M120 84 l20 20 l20 -20 M140 104 V140" {SO}/>
+    "tests": f"""<svg viewBox="0 0 250 200">
+      <rect x="24" y="14" width="202" height="174" rx="14" {W} {N}/>
+      <g data-at=".2"><path d="M48 52 l10 10 l18 -20" {O}/><path d="M96 52 H200" {NS}/></g>
+      <g data-at=".45"><path d="M48 98 l10 10 l18 -20" {O}/><path d="M96 98 H184" {NS}/></g>
+      <g data-at=".7"><path d="M48 144 l10 10 l18 -20" {O}/><path d="M96 144 H194" {NS}/></g>
     </svg>""",
-    "caution": f"""<svg viewBox="0 0 280 200">
-      <path d="M140 14 L258 190 H22 Z" {S}/>
-      <path d="M140 74 V132" stroke="{ORANGE}" stroke-width="10" stroke-linecap="round"/><circle cx="140" cy="162" r="7" fill="{ORANGE}"/>
+    "access": f"""<svg viewBox="0 0 250 200">
+      <circle cx="125" cy="100" r="86" {W} {N}/>
+      <circle cx="125" cy="50" r="13" fill="{ORANGE}"/>
+      <path d="M72 78 H178 M125 78 V124 L96 166 M125 124 L154 166" {O}/>
     </svg>""",
-    "next": f"""<svg viewBox="0 0 280 200">
-      <path d="M20 170 H260" {SS}/>
-      <circle data-at=".2" cx="50" cy="170" r="10" fill="#fff"/><circle data-at=".45" cx="120" cy="170" r="10" fill="#fff"/><circle data-at=".7" cx="190" cy="170" r="10" fill="#fff"/>
-      <path d="M50 160 L120 110 L190 70 L250 24" {SO}/><path d="M222 22 H252 V52" {SO}/>
+    "learn": f"""<svg viewBox="0 0 250 200">
+      <path d="M125 50 C100 34 64 30 26 36 V170 C64 164 100 168 125 184 C150 168 186 164 224 170 V36 C186 30 150 34 125 50 Z" {W} {N}/>
+      <path d="M125 50 V184" {NS}/>
+      <path data-at=".3" d="M48 72 H104 M48 96 H100" {NS}/><path data-at=".6" d="M146 72 H202 M146 96 H198" {NS}/>
+      <path data-at=".85" d="M148 128 l12 12 l24 -26" {O}/>
     </svg>""",
-    "launch": f"""<svg viewBox="0 0 280 200">
-      <rect x="20" y="20" width="240" height="160" rx="14" {S}/>
-      <path d="M20 54 H260" {SS}/><g fill="{INK_SOFT}"><circle cx="42" cy="37" r="5"/><circle cx="60" cy="37" r="5"/><circle cx="78" cy="37" r="5"/></g>
-      <path d="M118 84 L178 118 L118 152 Z" fill="{ORANGE}"/>
+    "caution": f"""<svg viewBox="0 0 250 200">
+      <path d="M125 16 L234 186 H16 Z" {W} {N}/>
+      <path d="M125 76 V132" stroke="{ORANGE}" stroke-width="11" stroke-linecap="round"/><circle cx="125" cy="160" r="7" fill="{ORANGE}"/>
     </svg>""",
-    "map": f"""<svg viewBox="0 0 280 200">
-      <path d="M60 50 L140 100 L220 40 M60 50 L80 160 L140 100 L210 160 M220 40 L210 160" {SS}/>
-      <circle cx="60" cy="50" r="16" fill="{NAVY}" stroke="#fff" stroke-width="4.5"/><circle cx="220" cy="40" r="16" fill="{NAVY}" stroke="#fff" stroke-width="4.5"/>
-      <circle cx="80" cy="160" r="16" fill="{NAVY}" stroke="#fff" stroke-width="4.5"/><circle cx="210" cy="160" r="16" fill="{NAVY}" stroke="#fff" stroke-width="4.5"/>
-      <circle cx="140" cy="100" r="22" fill="{ORANGE}"/>
+    "launch": f"""<svg viewBox="0 0 250 200">
+      <rect x="16" y="18" width="218" height="164" rx="14" {W} {N}/>
+      <path d="M16 52 H234" {NS}/><g fill="{NAVY}" opacity=".5"><circle cx="38" cy="35" r="5"/><circle cx="56" cy="35" r="5"/><circle cx="74" cy="35" r="5"/></g>
+      <path d="M106 82 L166 116 L106 150 Z" fill="{ORANGE}"/>
+    </svg>""",
+    "stack": f"""<svg viewBox="0 0 250 200">
+      <path d="M125 18 L230 60 L125 102 L20 60 Z" {W} {O}/>
+      <path d="M20 98 L125 140 L230 98" {N}/>
+      <path d="M20 134 L125 176 L230 134" {NS}/>
     </svg>""",
 }
 
-# name, number, title (HTML), subtitle, icon, bar label
+# name, number, title (HTML), subtitle, icon, band label
 SECTIONS = [
-    ("01-overview", "01", "Overview", "One place for every deadline, essay and requirement.", "folders", "Application ready"),
-    ("02-the-problem", "02", "The <span class='o'>Problem</span>", "One student, too many admissions pages.", "tabs", "Tabs closed"),
-    ("03-features", "03", "Features <span class='amp'>&amp;</span> <span class='o'>Functionality</span>", "From a list of colleges to a clear next step.", "flow", "Next step ready"),
-    ("04-how-it-works", "04", "How It <span class='o'>Works</span>", "One isolated agent session per college, all at once.", "agents", "Researching colleges"),
-    ("05-technologies", "05", "Technologies <span class='o'>Used</span>", "Google ADK, Gemini, Gemma and one Cloud Run service.", "stack", "Deploying"),
-    ("06-data-sources", "06", "Data <span class='o'>Sources</span>", "Official pages first, every requirement linked.", "source", "Sources checked"),
-    ("07-essay-map", "07", "The Essay <span class='o'>Map</span>", "One draft, many prompts, connections made visible.", "map", "Drafts matched"),
-    ("08-testing", "08", "Testing <span class='amp'>&amp;</span> <span class='o'>Results</span>", "158 code tests plus judged agent behavior evals.", "tests", "Tests passing"),
-    ("09-accessibility", "09", "Accessibility <span class='amp'>&amp;</span> <span class='o'>Ease of Use</span>", "Calmer screens, plain language, one next step.", "access", "Clarity"),
-    ("10-findings", "10", "Findings <span class='amp'>&amp;</span> <span class='o'>Learnings</span>", "How agents are orchestrated matters as much as the agents.", "bulb", "Lessons logged"),
-    ("11-limitations", "11", "<span class='o'>Limitations</span>", "What Collegentic can't do yet.", "caution", "Known gaps"),
-    ("12-whats-next", "12", "What's <span class='o'>Next</span>", "From a working prototype to a student's daily tool.", "next", "Roadmap"),
-    ("13-try-it", "13", "Try It <span class='o'>Yourself</span>", "Hosted link, Demo Mode, or run it locally.", "launch", "Loading demo"),
+    ("01-inspiration", "01", "<span class='o'>Inspiration</span>", "I applied to college last year. This is the tool I wanted.", "bulb", "Why I built it"),
+    ("02-the-problem", "02", "The <span class='o'>Problem</span>", "One student, dozens of admissions pages, no clear next step.", "tabs", "Tabs open"),
+    ("03-what-it-does", "03", "What It <span class='o'>Does</span>", "College names in, one prioritized plan out.", "flow", "Plan ready"),
+    ("04-how-it-works", "04", "How It <span class='o'>Works</span>", "A team of AI agents, each with one job.", "agents", "Agents finished"),
+    ("05-essay-map", "05", "The Essay <span class='o'>Map</span>", "One strong draft can answer several prompts.", "map", "Drafts matched"),
+    ("06-trust", "06", "Trust <span class='amp'>&amp;</span> <span class='o'>Privacy</span>", "Official sources, honest uncertainty, no accounts.", "shield", "Sources checked"),
+    ("07-business-plan", "07", "Business <span class='o'>Plan</span>", "Free for students, sustained by schools and counselors.", "growth", "Growing"),
+    ("08-next-steps", "08", "The Next <span class='o'>Three Months</span>", "From a working product to real students using it.", "next", "Roadmap"),
+    ("09-testing", "09", "Testing <span class='amp'>&amp;</span> <span class='o'>Results</span>", "Tested in code, and on real colleges.", "tests", "Tests passing"),
+    ("10-accessibility", "10", "Ease of <span class='o'>Use</span>", "No account, no setup, plain language, one next step.", "access", "Clarity"),
+    ("11-learnings", "11", "What I <span class='o'>Learned</span>", "Rebuilding taught me as much as building.", "learn", "Lessons logged"),
+    ("12-limitations", "12", "<span class='o'>Limitations</span>", "What Collegentic can't do yet, stated plainly.", "caution", "Known gaps"),
+    ("13-built-with", "13", "Built <span class='o'>With</span>", "Claude, FastAPI, React and a lot of testing.", "stack", "Deployed"),
+    ("14-try-it", "14", "Try It <span class='o'>Yourself</span>", "Live site, one-click demo, or run it locally.", "launch", "Loading demo"),
 ]
 
 HERO = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 {BASE_CSS}
-.left {{ position: absolute; left: 64px; top: 62px; }}
-.logo {{ display: flex; align-items: center; gap: 22px; }}
-.logo img {{ width: 104px; height: 104px; border-radius: 18px; }}
-.logo span {{ font-family: 'Maintanker'; font-size: 112px; color: #fff; line-height: 1; }}
-.tag {{ color: #fff; font-weight: 700; font-size: 32px; margin-top: 18px; }}
-.tag .o {{ color: {ORANGE}; }}
-.sub {{ color: {INK_SOFT}; font-weight: 500; font-size: 21px; margin-top: 8px; }}
-.card {{ position: absolute; right: 56px; top: 54px; width: 380px; background: rgba(255,255,255,.06);
-  border: 1.5px solid rgba(255,255,255,.14); border-radius: 14px; padding: 16px 18px; }}
-.card h4 {{ font: 700 13px 'Inter'; color: {INK_SOFT}; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }}
-.row {{ display: flex; align-items: center; gap: 10px; margin: 11px 0; }}
-.dot {{ width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0; }}
-.cn {{ color: #fff; font: 600 15px 'Inter'; width: 118px; }}
-.pb {{ flex: 1; height: 7px; background: rgba(255,255,255,.12); border-radius: 9px; overflow: hidden; }}
+.left {{ position: absolute; left: 52px; top: 48px; }}
+.logo {{ display: flex; align-items: center; gap: 18px; }}
+.left {{ top: 40px !important; }}
+.logo img {{ width: 112px; height: 112px; object-fit: contain; }}
+.logo span {{ font-size: 118px; color: {NAVY}; line-height: .9; }}
+.tag {{ color: {NAVY}; font: 800 34px 'Inter'; margin-top: 22px; letter-spacing: -.01em; line-height: 1.15; width: 620px; }}
+.sub {{ color: {INK}; font: 500 19px 'Inter'; margin-top: 12px; width: 600px; line-height: 1.4; }}
+.card {{ position: absolute; right: 48px; top: 92px; width: 400px; background: #fff; border-radius: 12px;
+  border: 1.5px solid #DCE3EE; overflow: hidden; box-shadow: 0 10px 30px rgba(6,35,76,.10); }}
+.card .hd {{ background: {NAVY}; color: #fff; font: 700 12.5px 'Inter'; letter-spacing: .1em; padding: 11px 16px;
+  text-transform: uppercase; display: flex; justify-content: space-between; }}
+.card .hd b {{ color: {ORANGE}; }}
+.row {{ display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #EDF1F7; }}
+.av {{ width: 26px; height: 26px; border-radius: 50%; color: #fff; font: 800 12px 'Inter'; display: grid; place-items: center; flex-shrink: 0; }}
+.cn {{ color: {NAVY}; font: 600 14px 'Inter'; width: 120px; }}
+.pb {{ flex: 1; height: 7px; background: #EDF1F7; border-radius: 9px; overflow: hidden; }}
 .pb i {{ display: block; height: 100%; background: {ORANGE}; border-radius: 9px; }}
-.ok {{ width: 52px; text-align: right; font: 700 12px 'Inter'; color: {ORANGE_SOFT}; }}
-.bar, .barlabel {{ display: none; }}
+.ok {{ width: 66px; text-align: right; font: 700 11.5px 'Inter'; color: {MUTED}; }}
+.ok.done {{ color: {ORANGE}; }}
+.stripe {{ position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: {NAVY}; }}
+.stripe::after {{ content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 22%; background: {ORANGE}; }}
 </style></head><body>
 <div class="left">
-  <div class="logo"><img src="{LOGO}"><span>Collegentic</span></div>
-  <div class="tag">College applications, <span class="o">minus the busywork.</span></div>
-  <div class="sub">AI agents research every deadline, so students can focus on the essays.</div>
+  <div class="logo"><img src="{LOGO}"><span class="mt">Collegentic</span></div>
+  <div class="tag">Your multi-agent research team<br><span class="o">for college applications.</span></div>
+  <div class="sub">AI agents read every college's official admissions pages and turn them into one prioritized plan.</div>
 </div>
 <div class="card">
-  <h4>Researching colleges</h4>
-  <div class="row"><div class="dot" style="background:#A31F34"></div><div class="cn">College A</div><div class="pb"><i data-d="0"></i></div><div class="ok"></div></div>
-  <div class="row"><div class="dot" style="background:#2774AE"></div><div class="cn">College B</div><div class="pb"><i data-d=".12"></i></div><div class="ok"></div></div>
-  <div class="row"><div class="dot" style="background:#E84A27"></div><div class="cn">College C</div><div class="pb"><i data-d=".06"></i></div><div class="ok"></div></div>
-  <div class="row"><div class="dot" style="background:#00843D"></div><div class="cn">College D</div><div class="pb"><i data-d=".2"></i></div><div class="ok"></div></div>
+  <div class="hd"><span>Researching colleges</span><b class="cnt"></b></div>
+  <div class="row"><div class="av" style="background:#4B2E83">U</div><div class="cn">U. of Washington</div><div class="pb"><i data-d="0"></i></div><div class="ok"></div></div>
+  <div class="row"><div class="av" style="background:#00205B">R</div><div class="cn">Rice University</div><div class="pb"><i data-d=".1"></i></div><div class="ok"></div></div>
+  <div class="row"><div class="av" style="background:#B3A369">G</div><div class="cn">Georgia Tech</div><div class="pb"><i data-d=".05"></i></div><div class="ok"></div></div>
 </div>
+<div class="stripe"></div>
 <script>
+const REQS = [9, 15, 11];
 window.setT = (t) => {{
-  document.documentElement.style.setProperty('--t', t);
-  document.querySelectorAll('.pb i').forEach(el => {{
+  let done = 0;
+  document.querySelectorAll('.pb i').forEach((el, k) => {{
     const d = parseFloat(el.dataset.d);
     const f = Math.max(0, Math.min(1, (t - d) / 0.55));
     el.style.width = (f * 100) + '%';
-    el.parentElement.nextElementSibling.textContent = f >= 1 ? 'DONE' : Math.round(f * 100) + '%';
+    const ok = el.parentElement.nextElementSibling;
+    if (f >= 1) {{ done++; ok.textContent = REQS[k] + ' found'; ok.className = 'ok done'; }}
+    else {{ ok.textContent = Math.round(f * 100) + '%'; ok.className = 'ok'; }}
   }});
+  document.querySelector('.cnt').textContent = done + ' of 3 done';
 }};
 </script>
 </body></html>"""
 
 STAT_CARDS = [
-    ("3.3M", "students applying to college for the first time"),
-    ("89%", "of high school seniors report moderate to severe anxiety during their college search"),
-    ("50%+", "of students rank college applications as their most stressful academic experience"),
+    ("3.3M", "students apply to college for the first time each year"),
+    ("89%", "of seniors report moderate to severe anxiety during their college search"),
+    ("50%+", "of students rank applications as their most stressful academic experience"),
+    ("372:1", "students per school counselor in the US, on average"),
 ]
 
 STATS = f"""<!doctype html><html><head><meta charset="utf-8"><style>
 {BASE_CSS}
-.head {{ position: absolute; left: 56px; top: 30px; display: flex; align-items: center; gap: 16px; }}
-.head h3 {{ font-family: 'Maintanker'; font-weight: normal; font-size: 34px; color: #fff; margin-left: 8px; }}
-.head h3 .o {{ color: {ORANGE}; }}
-.cards {{ position: absolute; left: 56px; right: 56px; top: 100px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }}
-.c {{ background: rgba(255,255,255,.06); border: 1.5px solid rgba(255,255,255,.14); border-radius: 14px; padding: 20px 24px; height: 172px; position: relative; overflow: hidden; }}
-.c .n {{ font-family: 'Inter'; font-weight: 800; font-size: 54px; letter-spacing: -.02em; color: {ORANGE}; line-height: 1; }}
-.c .d {{ color: #fff; font-size: 17px; line-height: 1.35; margin-top: 12px; font-weight: 500; }}
-.c::after {{ content: ''; position: absolute; left: 0; bottom: 0; height: 4px; width: calc(var(--fill) * 100%); background: {ORANGE}; }}
-.bar, .barlabel {{ display: none; }}
+.head {{ position: absolute; left: 48px; top: 26px; display: flex; align-items: center; gap: 14px; }}
+.head h3 {{ font-size: 40px; color: {NAVY}; margin-left: 10px; line-height: 1; }}
+.cards {{ position: absolute; left: 48px; right: 48px; top: 92px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }}
+.c {{ background: #fff; border: 1.5px solid #DCE3EE; border-radius: 12px; overflow: hidden; height: 168px; position: relative;
+  box-shadow: 0 6px 18px rgba(6,35,76,.07); }}
+.c .top {{ height: 8px; background: {NAVY}; }}
+.c .top i {{ display: block; height: 100%; width: calc(var(--fill) * 100%); background: {ORANGE}; }}
+.c .n {{ font: 800 46px 'Inter'; letter-spacing: -.02em; color: {ORANGE}; line-height: 1; padding: 18px 20px 0; }}
+.c .d {{ color: {NAVY}; font: 500 15.5px 'Inter'; line-height: 1.38; padding: 10px 20px 0; }}
 </style></head><body>
-<div class="head"><div class="brand"><img src="{LOGO}"><span class="name">Collegentic</span></div><h3>By the <span class="o">numbers</span></h3></div>
+<div class="head"><div class="brand"><img src="{LOGO}"><span class="name mt">Collegentic</span></div><h3 class="mt">By the <span class="o">numbers</span></h3></div>
 <div class="cards">
-{''.join(f'<div class="c"><div class="n">{n}</div><div class="d">{d}</div></div>' for n, d in STAT_CARDS)}
+{''.join(f'<div class="c"><div class="top"><i></i></div><div class="n">{n}</div><div class="d">{d}</div></div>' for n, d in STAT_CARDS)}
 </div>
-<script>
-window.setT = (t) => {{
-  const r = document.documentElement.style; r.setProperty('--t', t); r.setProperty('--fill', Math.min(1, t / 0.8));
-}};
-</script>
+<script>{ANIM_JS}</script>
+</body></html>"""
+
+# Static pipeline diagram (PNG).
+def node(title, sub, tag, accent=False):
+    border = ORANGE if accent else "#DCE3EE"
+    return (f'<div class="nd" style="border-color:{border}"><div class="nh">{title}</div>'
+            f'<div class="ns">{sub}</div><div class="tg {"ai" if "Claude" in tag else ""}">{tag}</div></div>')
+
+
+DIAGRAM = f"""<!doctype html><html><head><meta charset="utf-8"><style>
+{BASE_CSS}
+body {{ padding: 30px 40px; }}
+.ttl {{ display: flex; align-items: center; gap: 14px; }}
+.ttl h3 {{ font-size: 40px; color: {NAVY}; line-height: 1; margin-left: 10px; }}
+.zone {{ border: 2px dashed #C8D2E2; border-radius: 14px; padding: 30px 16px 16px; position: relative; background: rgba(255,255,255,.55); }}
+.zone > .zl {{ position: absolute; top: -13px; left: 16px; background: {NAVY}; color: #fff; font: 700 12px 'Inter';
+  letter-spacing: .1em; text-transform: uppercase; padding: 5px 12px; border-radius: 6px; }}
+.zone.br > .zl {{ background: {ORANGE}; }}
+.grid {{ display: grid; gap: 14px; align-items: stretch; }}
+.nd {{ background: #fff; border: 2px solid; border-radius: 12px; padding: 12px 14px; position: relative; }}
+.nh {{ font: 800 16px 'Inter'; color: {NAVY}; }}
+.ns {{ font: 500 13px 'Inter'; color: {INK}; margin-top: 4px; line-height: 1.35; }}
+.tg {{ display: inline-block; margin-top: 8px; font: 700 11px 'Inter'; letter-spacing: .06em; text-transform: uppercase;
+  color: {NAVY}; background: #E4EAF6; padding: 3px 8px; border-radius: 5px; }}
+.tg.ai {{ color: {ORANGE}; background: {TINT}; }}
+.arrow {{ text-align: center; color: {ORANGE}; font: 800 22px 'Inter'; line-height: 1; }}
+.rowflow {{ display: grid; grid-template-columns: 1fr 34px 1.4fr 34px 1fr; align-items: center; }}
+.par {{ display: grid; gap: 8px; }}
+.par .nd {{ padding: 9px 12px; }}
+.par .nd .ns {{ display: none; }}
+.par .nd .tg {{ margin-top: 4px; }}
+.wrap {{ display: grid; grid-template-columns: 1fr; gap: 26px; margin-top: 22px; }}
+.cap {{ font: 500 13px 'Inter'; color: {MUTED}; margin-top: 14px; }}
+</style></head><body>
+<div class="ttl"><div class="brand"><img src="{LOGO}"><span class="name mt">Collegentic</span></div><h3 class="mt">The agent <span class="o">pipeline</span></h3></div>
+<div class="wrap">
+  <div class="zone"><span class="zl">On the server (Claude API)</span>
+    <div class="rowflow">
+      {node("1. College intake", "Reads the student's message. 'gt' becomes Georgia Institute of Technology.", "Claude")}
+      <div class="arrow">&rarr;</div>
+      <div class="par">
+        {node("2. Research agent: College A", "", "Claude + web search", True)}
+        {node("2. Research agent: College B", "", "Claude + web search", True)}
+        {node("2. Research agent: College C", "", "Claude + web search", True)}
+      </div>
+      <div class="arrow">&rarr;</div>
+      {node("3. Task planning", "One concrete task per requirement, with time estimates.", "Claude")}
+    </div>
+  </div>
+  <div class="zone br"><span class="zl">In the student&apos;s browser (instant, private)</span>
+    <div class="grid" style="grid-template-columns: repeat(4, 1fr)">
+      {node("4. Readiness", "How ready each application is, per college, with the reasons.", "Rules")}
+      {node("5. Priorities", "Every task ranked by deadline, workload and importance.", "Rules")}
+      {node("6. Essay matching", "Which existing drafts fit which prompts.", "Rules")}
+      {node("7. Conflicts", "Clashes across colleges. Rules here, subtler ones checked by Claude.", "Rules + Claude")}
+    </div>
+  </div>
+</div>
+<div class="cap">Each research agent reads one college's official admissions pages in parallel (3 at a time), and the server drops any source it didn't actually open. Every step is logged on the Agent Activity page.</div>
 </body></html>"""
 
 
-def render(page, html, name, w, h):
+def render(page, html, name, w, h, animated=True):
     page.set_viewport_size({"width": w, "height": h})
     page.set_content(html.replace("var(--w)", f"{w}px").replace("var(--h)", f"{h}px"))
-    page.wait_for_timeout(400)
+    page.wait_for_timeout(500)
+    if not animated:
+        out = ROOT / f"{name}.png"
+        page.screenshot(path=str(out), full_page=True)
+        print(f"{out.name}: {out.stat().st_size // 1024} KB")
+        return
     fdir = FRAMES / name
     fdir.mkdir(parents=True, exist_ok=True)
     for i in range(N_FRAMES):
         page.evaluate("t => window.setT(t)", i / N_FRAMES)
         page.screenshot(path=str(fdir / f"f{i:03d}.png"))
-    gif = OUT / f"{name}.gif"
+    # Hold the finished state for a beat before looping.
+    for i in range(N_FRAMES, N_FRAMES + 10):
+        (fdir / f"f{i:03d}.png").write_bytes((fdir / f"f{N_FRAMES - 1:03d}.png").read_bytes())
+    gif = ROOT / f"{name}.gif"
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(fdir / "f%03d.png"),
-         "-vf", "split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle",
+         "-vf", "split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle",
          "-loop", "0", str(gif)],
         check=True,
     )
@@ -284,15 +367,17 @@ def main(only=None):
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path="/usr/bin/google-chrome")
         page = browser.new_page()
-        jobs = [("00-collegentic", HERO, 1200, 380), ("02b-by-the-numbers", STATS, 1200, 300)]
+        jobs = [("00-collegentic", HERO, 1200, 400, True), ("02b-by-the-numbers", STATS, 1200, 300, True),
+                ("diagram-pipeline", DIAGRAM, 1200, 600, False)]
         for name, num, title, sub, icon, bar in SECTIONS:
-            html = SECTION_TMPL.format(base=BASE_CSS, orange=ORANGE, ink=INK_SOFT, logo=LOGO, num=num,
-                                       title=title, subtitle=sub, svg=ICONS[icon], barlabel=bar)
-            jobs.append((name, html, 1200, 300))
-        for name, html, w, h in jobs:
+            size = 76 if len(title.replace("<span class='o'>", "").replace("</span>", "")) < 22 else 64
+            html = SECTION_TMPL.format(base=BASE_CSS, navy=NAVY, ink=INK, tint=TINT, logo=LOGO, num=num, size=size,
+                                       title=title, subtitle=sub, svg=ICONS[icon], barlabel=bar, js=ANIM_JS)
+            jobs.append((name, html, 1200, 300, True))
+        for name, html, w, h, animated in jobs:
             if only and not any(o in name for o in only):
                 continue
-            render(page, html, name, w, h)
+            render(page, html, name, w, h, animated)
         browser.close()
 
 
