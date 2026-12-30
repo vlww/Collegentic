@@ -7,7 +7,8 @@ import { SectionCard } from "@/components/collegentic/SectionCard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { exitDemoMode, getAgentRuns, getUserId, isDemoSession } from "@/lib/api";
+import { clearMyData, exitDemoMode, getAgentRuns, isDemoSession } from "@/lib/api";
+import { ConfirmDialog } from "@/components/ConfirmDialog";
 import { formatDateTime, formatDuration } from "@/lib/format";
 import type { AgentRun } from "@/lib/types";
 
@@ -29,8 +30,15 @@ export function Settings() {
     getAgentRuns().then(setRuns);
   }, []);
 
+  const [confirmClear, setConfirmClear] = useState(false);
+
   function handleExitDemo() {
     exitDemoMode();
+    navigate("/", { replace: true });
+  }
+
+  function handleClear() {
+    clearMyData();
     navigate("/onboarding", { replace: true });
   }
 
@@ -108,14 +116,29 @@ export function Settings() {
         )}
       </SectionCard>
 
-      <SectionCard title="Local Session" icon={Laptop}>
-        <div className="text-sm text-muted-foreground space-y-1">
+      <SectionCard title="Your Data" icon={Laptop}>
+        <div className="space-y-3 text-sm text-muted-foreground">
           <p>
-            No login yet, Collegentic identifies you by a browser-local id.
+            There's no account: your colleges, tasks and essays are saved only in
+            this browser. Collegentic's server researches colleges and checks
+            grammar, but never stores anything about you.
           </p>
-          <p className="font-mono text-xs break-all">{getUserId()}</p>
+          <Button variant="outline" size="sm" onClick={() => setConfirmClear(true)}>
+            {demo ? "Reset the demo" : "Delete my data from this browser"}
+          </Button>
         </div>
       </SectionCard>
+      <ConfirmDialog
+        open={confirmClear}
+        message={
+          demo
+            ? "Reset the demo? This clears the demo student. You can load it again any time."
+            : "Delete your data? This removes every college, task and essay you've added in this browser. It can't be undone."
+        }
+        confirmLabel={demo ? "Reset" : "Delete"}
+        onConfirm={handleClear}
+        onCancel={() => setConfirmClear(false)}
+      />
     </div>
   );
 }

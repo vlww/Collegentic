@@ -3,6 +3,10 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import "./global.css";
 import App from "./App.tsx";
+import { warmUp } from "./lib/server";
+
+// Wake the API server early (free hosting sleeps when idle).
+warmUp();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

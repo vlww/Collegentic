@@ -11,11 +11,13 @@ import { Tasks } from "@/pages/Tasks";
 import { Readiness } from "@/pages/Readiness";
 import { AgentActivity } from "@/pages/AgentActivity";
 import { Settings } from "@/pages/Settings";
+import { DemoRoute } from "@/components/demo/DemoControls";
 
 export default function App() {
   return (
     <Routes>
       <Route path="/onboarding" element={<Onboarding />} />
+      <Route path="/demo" element={<DemoRoute />} />
       <Route element={<AppLayout />}>
         <Route path="/" element={<RootRedirect />} />
         <Route path="/dashboard" element={<Dashboard />} />

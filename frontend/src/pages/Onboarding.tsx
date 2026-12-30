@@ -4,7 +4,8 @@ import { Sparkles } from "lucide-react";
 import { AddCollegeForm } from "@/components/collegentic/AddCollegeForm";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { getColleges, startDemoSession } from "@/lib/api";
+import { getColleges } from "@/lib/api";
+import { useStartDemo } from "@/components/demo/DemoControls";
 import logo from "@/assets/logo.png";
 
 // 12-direction stacked drop-shadow, each with its own small blur — the
@@ -23,24 +24,10 @@ const LOGO_OUTLINE_FILTER = Array.from({ length: 12 }, (_, i) => {
 }).join(" ");
 
 /**
- * Pre-sidebar full-screen route — .agents-cli-spec.md § Frontend Structure:
- * "shown when no colleges are tracked." Two paths in, both landing on
- * /colleges: real natural-language college input (AddCollegeForm, same
- * component the Colleges page uses — real web research, can take a
- * minute+), or Demo Mode (instant, hand-authored fictional profile, see
- * app/demo_data.py). A returning user who already has colleges is bounced
- * straight to /dashboard rather than seeing this again.
- *
- * Both paths navigate to /colleges the INSTANT the student acts (submits
- * the form / clicks Try Demo Mode), not after the request resolves —
- * found live: waiting for a real research call (a minute or more) or even
- * demo seeding to finish before leaving this screen just left a student
- * staring at a static loading spinner the whole time, when the Colleges
- * table (CollegeTable.tsx, ResearchProgressBar.tsx) is built specifically
- * to show that exact process live, field by field, as it happens. The
- * request itself is still fired from here (not abandoned) — Colleges.tsx's
- * own polling picks up the pipeline's progress the moment this page hands
- * off to it, via the `justSubmitted` navigation state (see its docstring).
+ * First screen for a student with no colleges yet. Two ways in: the demo
+ * (instant, a pre-built fictional student, no typing) or adding their own
+ * colleges, which starts real research and jumps straight to the Colleges
+ * page so they can watch it happen.
  */
 export function Onboarding() {
   const navigate = useNavigate();
@@ -55,15 +42,7 @@ export function Onboarding() {
     navigate("/colleges", { replace: true, state: { justSubmitted: true } });
   }
 
-  function handleTryDemo() {
-    goToCollegesNow();
-    // Fire-and-forget: Colleges.tsx's own polling (bootstrapped by the
-    // justSubmitted nav state above) picks up the seeded colleges the
-    // moment they land, and its existing error/failed-pipeline handling
-    // covers a failure here just as well as anything shown on this page
-    // could, without making the student wait here to find out either way.
-    startDemoSession().catch(() => {});
-  }
+  const handleTryDemo = useStartDemo();
 
   return (
     <div className="min-h-screen bg-navy text-navy-foreground flex items-center justify-center px-4 py-12">
@@ -87,27 +66,35 @@ export function Onboarding() {
           <h1 className="text-2xl font-semibold">Let's get your applications organized.</h1>
         </div>
 
+        <Card className="bg-card text-card-foreground border-orange/40">
+          <CardContent className="space-y-3 text-center">
+            <p className="text-sm text-muted-foreground">
+              See it in action first: a demo student with 6 colleges, essays in
+              progress and a real conflict, loaded instantly.
+            </p>
+            <Button
+              size="lg"
+              className="w-full bg-orange text-orange-foreground hover:bg-orange/90"
+              onClick={handleTryDemo}
+            >
+              <Sparkles className="h-4 w-4" /> Try the demo
+            </Button>
+          </CardContent>
+        </Card>
+
+        <div className="flex items-center gap-3 text-navy-foreground/50">
+          <div className="h-px flex-1 bg-navy-foreground/20" />
+          <span className="text-xs uppercase tracking-wide">or start your own</span>
+          <div className="h-px flex-1 bg-navy-foreground/20" />
+        </div>
+
         <div className="bg-card text-card-foreground rounded-xl border shadow-sm">
           <AddCollegeForm onDone={() => {}} onSubmitStart={goToCollegesNow} />
         </div>
 
-        <div className="flex items-center gap-3 text-navy-foreground/50">
-          <div className="h-px flex-1 bg-navy-foreground/20" />
-          <span className="text-xs uppercase tracking-wide">or</span>
-          <div className="h-px flex-1 bg-navy-foreground/20" />
-        </div>
-
-        <Card className="bg-card text-card-foreground">
-          <CardContent className="space-y-3 text-center">
-            <p className="text-sm text-muted-foreground">
-              Just want to see it in action? Try a pre-built profile, populated
-              instantly, no research wait.
-            </p>
-            <Button variant="outline" className="w-full" onClick={handleTryDemo}>
-              <Sparkles className="h-4 w-4" /> Try Demo Mode
-            </Button>
-          </CardContent>
-        </Card>
+        <p className="text-center text-xs text-navy-foreground/60">
+          No account needed. Your list stays in this browser.
+        </p>
       </div>
     </div>
   );
