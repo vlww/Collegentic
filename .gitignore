@@ -3,18 +3,12 @@
 frontend/dist
 npm-debug.log*
 
-agent/frontend_dist/*
-!agent/frontend_dist/.gitkeep
-
-# Python / agent (agent/ also has its own, kept for defense in depth)
+# Python / server
 __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
 .ruff_cache/
-
-# Regenerable eval output
-agent/artifacts/
 
 # Environments
 .env
