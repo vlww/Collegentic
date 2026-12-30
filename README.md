@@ -9,7 +9,7 @@ get **one clear next step**.
 
 ## Try it
 
-- **Live site:** _add the Vercel link here after deploying_
+- **Live site:** https://collegentic.vercel.app (demo: https://collegentic.vercel.app/demo)
 - **Demo:** click **Try the demo** on the first screen, the bar at the top of
   any page, or go straight to `/demo`. It loads a fictional student with 6
   colleges, essays in progress, mixed recommender status and a real
