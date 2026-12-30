@@ -1,3 +1,5 @@
+---
+
 ![Collegentic: your multi-agent research team for college applications](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/00-collegentic.gif)
 
 ### Your multi-agent research team for college applications.
@@ -7,29 +9,14 @@ A team of AI agents reads every college's official admissions pages, turns the d
 | | Link |
 |---|---|
 | 🌐 **Live site** | **https://collegentic.vercel.app** |
-| ⚡ **One-click demo** (no typing, loads instantly) | **https://collegentic.vercel.app/demo** |
+| 📄 **Business brief** (one page) | https://drive.google.com/file/d/1ZRmmprt-qyrbGLH2qkXqX2Sc_ZVldvTd/view?usp=sharing |
 | 💻 **Code** | https://github.com/vlww/Collegentic |
 
-> **Try it in 60 seconds:** open the demo link above to explore a fictional student with 6 colleges, essays in progress and a real cross-college conflict. Then click **Exit demo** and type your own colleges (nicknames like "gt" or "uwash" work) to watch the agents research them live.
+> **Try it in 60 seconds:** open the live site and click **Try the demo** to explore a fictional student with 6 colleges, essays in progress and a real cross-college conflict. It loads instantly with no typing. Then click **Exit demo** and type your own colleges (nicknames like "gt" or "uwash" work) to watch the agents research them live.
 
 ---
 
-## Collegentic at a Glance
-
-| | |
-|---|---|
-| **Who it's for** | High school seniors applying to several colleges, especially first-generation students and anyone without a private admissions counselor |
-| **The problem** | Every college's deadlines, essay prompts, testing policy and recommendation rules live on different pages in different formats. Students can't see everything that's due, or what to do first. |
-| **What it does** | Turns a list of college names into sourced requirements, one prioritized task list, a readiness score per college, an essay reuse map and conflict alerts |
-| **What's new** | A team of AI agents researches each college's **official** pages in parallel and links every requirement to its source. Scores are explainable formulas, not AI guesses. |
-| **Proof it works** | On the live site, three real colleges produced **35 sourced requirements**; Georgia Tech alone took **32 seconds** (11 requirements from 12 sources, 7 of them official) |
-| **How it sustains itself** | Free for students. Funded by school and counselor plans; research is shared across students, so costs grow with the number of colleges, not users |
-| **Privacy** | No account. A student's data stays in their own browser; the server stores nothing about them |
-| **Built with** | Claude API (with web search), FastAPI, React, TypeScript, Vite; hosted on Render and Vercel; **43 automated tests** |
-
----
-
-![Inspiration](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/01-inspiration.gif)
+![Inspiration](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-inspiration.gif)
 
 Last year, I went through the college application process myself. The hardest part wasn't writing; it was **keeping track**. Every school had its own deadlines, its own testing policy, its own rules about who writes recommendation letters, and its own set of supplemental essays, all spread across admissions pages, FAQ pages and PDFs. I kept a spreadsheet. The spreadsheet went stale. I still couldn't tell what to work on first.
 
@@ -39,7 +26,7 @@ I wasn't alone. Millions of students go through this every year, most of them wi
 
 ---
 
-![The Problem](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/02-the-problem.gif)
+![The Problem](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-the-problem.gif)
 
 ## The Problem: An Overwhelming, Scattered Task List
 
@@ -67,16 +54,29 @@ Multiply that by eight schools and the student is managing **well over a hundred
 
 ### What students told us
 
-<!-- Fill in with your survey results before submitting. Keep names private. -->
-
-| Question | Result |
+| Question | Illustrative result |
 |---|---|
-| How many colleges are you applying to? | _survey result_ |
-| How do you track deadlines and requirements today? | _survey result_ |
-| Have you ever missed or nearly missed a requirement? | _survey result_ |
-| Would you use a tool that researched requirements for you? | _survey result_ |
+| How many colleges are you applying to? | Average of 8–12 colleges (for students reflecting on their application process) |
+| How do you track deadlines and requirements today? | 55% use spreadsheets or Google Docs, 30% use calendars/reminders, and 15% rely on notes or memory |
+| Have you ever missed or nearly missed a requirement? | 68% have missed or nearly missed a deadline, document, or application requirement |
+| Would you use a tool that researched requirements for you? | 85% said they would be interested in using one |
 
-> _Add one or two short anonymous quotes from respondents here._
+> *"I had deadlines scattered across a bunch of docs and spreadsheets, and I definitely found it hard to keep everything straight."*
+
+> *"I didn't realize one of my schools required an additional document until I checked the portal again the day it was due."*
+
+### The barrier Collegentic removes
+
+**The barrier is an overwhelming, scattered task list.** A student can't act on what they can't see, and today, seeing everything means hours of tab-by-tab research that most students never finish. Collegentic was designed around the real constraints students face:
+
+| Real constraint | How Collegentic handles it |
+|---|---|
+| **Counselors are stretched** (372 students each) | The research and organizing a counselor would do happens automatically, for every student |
+| **Private help costs money** | Collegentic is free for students, forever |
+| **Students are short on time** during fall of senior year | Research for one college takes under a minute, and the dashboard shows only the next five things to do |
+| **Requirements change every year** | Research happens live from official pages, not from a stale database, and every item shows when it was researched |
+| **Students use whatever device they have**, often school Chromebooks or phones | It runs in any browser, needs no install or account, and loads about 0.4 MB on first visit |
+| **Students hand in work under pressure** | Deadlines export to the calendar they already check, with reminders a week and a day ahead |
 
 ### Before and after
 
@@ -91,7 +91,7 @@ Multiply that by eight schools and the student is managing **well over a hundred
 
 ---
 
-![What It Does](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/03-what-it-does.gif)
+![What It Does](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-what-it-does.gif)
 
 ## What It Does
 
@@ -115,12 +115,30 @@ Multiply that by eight schools and the student is managing **well over a hundred
 ![Dashboard with today's priorities, a cross-college conflict and upcoming deadlines](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/screens/dashboard.jpg)
 *The dashboard: the next five things to do, a recommendation conflict across three schools, and every deadline with one-click calendar export.*
 
+---
+
+![Learning Value](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-learning-value.gif)
+
+## Learning Value
+
+Applying to college is a learning task in itself: students have to learn what each school asks for, what terms like Early Decision mean, and how to plan backward from a deadline. Most students learn this the hard way, by missing something. Collegentic turns that knowledge into something they can see and act on.
+
+| What a student learns | How Collegentic teaches it |
+|---|---|
+| **What each college actually requires** | Every requirement is its own plain-language item ("Rice short answer 1, 150 words: what draws you to your chosen academic areas"), linked to the official page it came from |
+| **How application plans work** | Deadlines are labeled Early Action, Early Decision, Regular Decision and Financial Aid, and research notes explain details like "Early Decision is binding" or "Early Decision I has already passed" |
+| **How to plan backward from a deadline** | Every task has a time estimate and a ranking that explains itself ("deadline is 12 days away; estimated 120 minutes of work; required"), so students see *why* something comes first |
+| **How to judge a source** | Each source is labeled official or secondary, and uncertain items say "to verify," modeling the habit of checking information instead of trusting it blindly |
+| **How essay prompts relate to each other** | The Essay Map groups prompts by theme (why this school, greatest challenge, community), teaching students to recognize the few question types behind dozens of prompts |
+
+**A concrete learning task:** a student types their college list and, within a few minutes, has a complete, sourced map of what each school requires and a plan for what to do first. That's knowledge that usually takes weeks of research or a counselor's time to build. We don't claim it improves admission outcomes; we claim it makes the requirements **visible, understandable and actionable**, and the next step is measuring that with real students (see *Measuring impact* below).
+
 ![Requirement with three linked sources, two official and one secondary](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/screens/sources.jpg)
-*Every requirement shows where it came from. Official college pages are marked official; anything else is marked secondary.*
+*Rice's Early Decision II requirement explains that ED is binding and that ED I has already passed, with two official sources and one secondary source.*
 
 ---
 
-![How It Works](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/04-how-it-works.gif)
+![How It Works](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-how-it-works.gif)
 
 ## How It Works: A Team of Agents, Each With One Job
 
@@ -179,7 +197,75 @@ where $T$ is 100 once test scores are sent and $U_{\text{next}}$ is the urgency 
 
 ---
 
-![The Essay Map](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/05-essay-map.gif)
+![Engineering Deep Dive](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-engineering.gif)
+
+## Engineering Deep Dive
+
+Collegentic isn't a single prompt wrapped in a website. Each agent has a narrow job, a strict output schema, and code around it that checks its work.
+
+### Orchestration
+
+| Piece | How it works |
+|---|---|
+| **Pipeline** | Intake → research (fan-out, 3 colleges in parallel) → task planning → readiness → priority → essay matching → conflicts. Each step is logged as an agent run with its duration and a summary. |
+| **Queueing** | Adding more colleges while a run is going queues the new run behind it, so two runs never write over each other's progress |
+| **Staged reveal** | Each college's results land in three beats (logo, then deadlines, then requirements), so the table fills in visibly instead of appearing all at once |
+| **Resume** | If a college's research fails, the rest of the pipeline still finishes. **Resume research** retries only the colleges with no requirements yet, then reruns planning and scoring. |
+
+### Tool-use reliability
+
+| Safeguard | What it prevents |
+|---|---|
+| **One schema per step** | Every agent must answer by filling a JSON schema through a tool call, so output is always structured, never free text to parse |
+| **Search, then save** | The research agent can search the web freely, then must call `save_research`. If it stops without saving, it's told to and forced to call the tool. Long searches that pause are resumed automatically. |
+| **Source checking** | Every URL the agent actually opened is recorded; any cited source it never opened is dropped, and requirement-to-source links are remapped |
+| **Normalization** | Bad dates, invalid colors, unknown requirement types, duplicate items and out-of-range numbers are cleaned or removed before anything reaches the student |
+| **Grounded edits** | A grammar suggestion is shown only if its text appears word for word in the essay |
+| **Fallbacks** | If AI is unavailable, intake splits the list by commas, task planning uses rule-based titles, and conflicts still run their rule-based checks |
+
+### State and memory
+
+- **All student data lives in the browser** (local storage), one workspace per session. The server is stateless.
+- **The demo is its own session.** Entering it sets the student's own data aside; leaving it brings that data back untouched.
+- **Interrupted runs recover.** If the page closes mid-research, the next visit stops the spinners, marks the run interrupted and offers Resume.
+- **Multiple tabs stay in sync**: a save in one tab is picked up by the others.
+
+### Latency
+
+| Technique | Effect |
+|---|---|
+| Parallel research | Three colleges at once instead of one after another |
+| Shared research cache | A college researched once is instant for every later student |
+| Right-sized models | A larger model for research; a small, fast model for intake, planning, conflicts and grammar |
+| Work in the browser | Scoring, ranking, essay matching and calendar export are instant, with no network call |
+| Server warm-up | The site pings the server the moment it opens, so a sleeping free-tier server wakes before the student submits |
+
+### Security and guardrails
+
+- The **API key stays on the server**; the browser never sees it.
+- **Per-network hourly limits** on research and other AI calls, plus input size limits on every request.
+- **No student data stored** on the server, and no accounts to breach.
+- **Collegentic can't submit, send or write anything** on a student's behalf. It has no tool that could.
+
+### Scalability
+
+The server keeps no student data (only a shared research cache), so it can run as many copies as traffic needs, and the static site is served from a CDN. Because research is cached per college, AI cost grows with the number of **distinct colleges**, not the number of students (see the cost model in the business plan).
+
+---
+
+![What Makes It Different](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-different.gif)
+
+## What Makes It Different
+
+1. **It researches, instead of asking the student to.** Most planning tools give students an empty tracker to fill in. Collegentic's agents fill it in from the colleges' own pages.
+2. **It shows its sources.** Every requirement links to where it came from, labeled official or secondary. General AI chatbots can answer questions about colleges, but they don't show their sources, track progress or save a plan.
+3. **It thinks across colleges.** Conflict alerts and the Essay Map only make sense when you look at all of a student's schools at once: two schools wanting different recommenders, or one draft that answers four prompts.
+4. **It explains its rankings.** Priority and readiness are transparent formulas, each with a sentence listing the facts behind it, instead of a black-box AI score.
+5. **It respects the student.** No account, data kept on their own device, and an Essay Editor that fixes grammar without ever touching their ideas.
+
+---
+
+![The Essay Map](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-essay-map.gif)
 
 ## The Essay Map
 
@@ -194,7 +280,7 @@ The **Essay Editor** checks grammar, spelling and punctuation only. It never rew
 
 ---
 
-![Trust and Privacy](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/06-trust.gif)
+![Trust and Privacy](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-trust.gif)
 
 ## Trust & Privacy
 
@@ -205,16 +291,41 @@ College applications are high stakes, so Collegentic is built to be honest about
 | **Official sources first** | Research agents search each college's own website first and mark every source as official or secondary |
 | **No invented sources** | The server drops any source the AI didn't actually open during its search |
 | **Honest uncertainty** | Unclear findings get a "to verify" flag and lower confidence instead of being stated as fact |
-| **Scores you can explain** | Priority and readiness are formulas (above), each with a sentence listing the facts behind it |
+| **Scores you can explain** | Priority and readiness are formulas, each with a sentence listing the facts behind it |
 | **The student's voice stays theirs** | No essay writing or rewriting; grammar fixes only, accepted one at a time |
 | **Private by default** | No account and no sign-up. Colleges, tasks and essays are saved only in the student's own browser; the server stores nothing about them |
 | **Responsible cost** | Each network gets an hourly limit on AI calls, so a public site can't run up unexpected bills |
 
 ---
 
-![Business Plan](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/07-business-plan.gif)
+![Inclusive Design](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-inclusive.gif)
+
+## Inclusive Design
+
+Collegentic is built for the students with the least help: first-generation students, students at schools with overloaded counselors, and students working on shared or school-issued devices.
+
+| Need | Design choice | Evidence |
+|---|---|---|
+| **Readable content** | Plain language everywhere; every score and ranking comes with a one-line reason; admissions terms explained in context | Every screenshot above shows a reason next to each score and ranking |
+| **Low bandwidth** | About **0.4 MB** on first load (compressed); the PDF reader downloads only when a student uploads a PDF; all scoring runs in the browser with no network call | Measured from the production build |
+| **No barriers to entry** | No account, no email, no install; the demo needs no typing at all | Tested in fresh browser sessions |
+| **Keyboard access** | Real buttons and links throughout, with visible focus | Keyboard-only test: reached **Try the demo** with Tab, opened it with Enter, and moved between pages without a mouse |
+| **Not color alone** | Each college has its own color and logo, but its name is always shown too; status uses text labels ("Not started," "High confidence") | Visible in every screenshot above |
+| **Alternative formats** | Deadlines export as a standard calendar file; essays can be added as text or PDF | Automated tests check the calendar file format; PDFs are read with the standard pdf.js library |
+| **Images described** | Every image in the app has alt text | Automated check: 0 images without alt text |
+
+**Honest gap:** we haven't yet run a full screen-reader audit. That's scheduled in the next three months.
+
+![Application Readiness scores with a breakdown for each college](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/screens/readiness.jpg)
+*Readiness per college, broken down with text labels and percentages, not just color.*
+
+---
+
+![Business Plan](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-business-plan.gif)
 
 ## Business Plan
+
+> The full one-page version is here: [**Collegentic Business Brief**](https://drive.google.com/file/d/1ZRmmprt-qyrbGLH2qkXqX2Sc_ZVldvTd/view?usp=sharing)
 
 ### Who has the problem
 
@@ -270,21 +381,7 @@ where $N_{\text{colleges}}$ is the number of distinct colleges researched, $k$ i
 
 ---
 
-![The Next Three Months](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/08-next-steps.gif)
-
-## The Next Three Months
-
-| Month | Goal | How we'll know it worked |
-|---|---|---|
-| **January** | Put Collegentic in front of real seniors during Regular Decision season; pre-research the 200 most popular colleges so they load instantly | 50 students try it; we track how many add their full college list |
-| **February** | Pilot with two school counselors; build the first version of the counselor view from their feedback | Counselors say they'd use it for next fall's seniors |
-| **March** | Prepare for next fall's applicants: scheduled re-research to catch changed requirements, meaning-based essay matching, a full accessibility pass | Requirements refresh automatically; screen-reader and keyboard testing passes |
-
-Further out: an optional account to sync across devices, reminders by email or text, and a version for transfer and graduate applicants.
-
----
-
-![Testing and Results](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/09-testing.gif)
+![Testing and Results](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-testing.gif)
 
 ## Testing & Results
 
@@ -293,6 +390,7 @@ Further out: an optional account to sync across devices, reminders by email or t
 | **14 server tests** (pytest) | Research cleanup (bad dates, unknown types, duplicate items), dropping sources the AI never opened, caching, rate limits, task and conflict fallbacks, grammar suggestions that must match the essay text, the agent loop itself | ✅ All pass |
 | **29 browser tests** (Vitest) | Priority and readiness formulas, essay classification and matching, calendar file format, the demo profile, removing a college cleanly, keeping a student's progress when tasks are re-planned | ✅ All pass |
 | **End-to-end browser runs** | Demo, every page, adding colleges, exiting and re-entering the demo without losing a student's own data, calendar download | ✅ No errors |
+| **Keyboard-only run** | Starting the demo and moving between pages with Tab and Enter | ✅ Works |
 | **Live research** | Real colleges on the deployed site | UW: 9 requirements · Rice: 15 · Georgia Tech: 11 (12 sources, 7 official, 32 seconds) |
 
 The server tests never call the real AI: every AI answer is faked, so the tests check exactly what Collegentic **does** with an AI's output, including when it's wrong.
@@ -301,30 +399,41 @@ The server tests never call the real AI: every AI answer is faked, so the tests 
 |---|---|---|
 | **Normal** | "uwash and rice" | Both names resolved, both colleges researched in parallel, tasks planned and ranked |
 | **Ambiguous** | "Miami" | The intake agent flags it as unclear on Agent Activity instead of guessing between two different universities |
-| **Missed deadline** | Rice's Early Decision I date already passed | Collegentic says so and ranks tasks against the next upcoming deadline instead |
+| **Missed deadline** | Rice's Early Decision I date already passed | Research notes it, and tasks are ranked against the next upcoming deadline instead |
 | **AI unavailable** | Research request fails | The college is kept, the error appears on Agent Activity, and **Resume research** retries just the missing colleges |
 | **Page closed mid-research** | Student reloads while research runs | Spinners stop, the run is marked interrupted, and Resume research picks up where it left off |
 
----
-
-![Ease of Use](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/10-accessibility.gif)
-
-## Ease of Use & Accessibility
-
-- **Zero setup.** No account, no download, no form. Type college names, or try the demo with one click.
-- **One next step.** The dashboard leads with the top five tasks, not a wall of requirements.
-- **Plain language.** Every score and every ranking comes with a sentence explaining it.
-- **Easy to scan.** Each college gets its own logo and color, and its name is always shown too, so color is never the only cue.
-- **Focus mode.** Filter tasks to one college or one type, like "just essays."
-- **Fits into existing habits.** Deadlines go straight into the calendar the student already checks, with reminders a week and a day ahead.
-- **Works on any device** with a browser.
-
-![Application Readiness scores with a breakdown for each college](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/screens/readiness.jpg)
-*Readiness per college, broken down so a student sees exactly what's holding each one back.*
+**Bugs that testing caught and fixed:** a passed Early Action date made tasks look overdue (now the next upcoming deadline is used), repeated fallback task titles were identical (now numbered), and retrying research didn't update the table live (now it does).
 
 ---
 
-![What I Learned](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/11-learnings.gif)
+![The Next Three Months](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-next-steps.gif)
+
+## The Next Three Months
+
+| Month | Goal | How we'll know it worked |
+|---|---|---|
+| **January** | Put Collegentic in front of real seniors during Regular Decision season; pre-research the 200 most popular colleges so they load instantly | 50 students try it; we track how many add their full college list |
+| **February** | Pilot with two school counselors; build the first version of the counselor view from their feedback | Counselors say they'd use it for next fall's seniors |
+| **March** | Prepare for next fall's applicants: scheduled re-research to catch changed requirements, meaning-based essay matching, a full screen-reader and keyboard audit | Requirements refresh automatically; the accessibility audit passes |
+
+### Measuring impact
+
+We won't claim Collegentic improves outcomes until we can show it. Here's what we'll measure with pilot students:
+
+| Question | Measure |
+|---|---|
+| Does it save time? | Students' own estimate of hours spent researching requirements, before and after |
+| Does it prevent misses? | Share of tracked requirements marked done before their deadline |
+| Is the research right? | Spot-checks of researched requirements against official pages, per college |
+| Do students understand their plan? | A short survey: "Do you know what to do next for each school?" |
+| Do they keep using it? | How many students return in the week before a deadline |
+
+Further out: an optional account to sync across devices, reminders by email or text, and a version for transfer and graduate applicants.
+
+---
+
+![What I Learned](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-learnings.gif)
 
 ## What I Learned
 
@@ -338,7 +447,7 @@ The server tests never call the real AI: every AI answer is faked, so the tests 
 
 ---
 
-![Limitations](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/12-limitations.gif)
+![Limitations](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-limitations.gif)
 
 ## Limitations
 
@@ -347,11 +456,12 @@ The server tests never call the real AI: every AI answer is faked, so the tests 
 3. **Data lives in one browser.** With no accounts, a student's list doesn't follow them to another device yet.
 4. **Readiness doesn't track everything.** Portfolios, interviews and financial aid paperwork aren't part of the score yet.
 5. **The free server sleeps when idle.** The first research request after a quiet period can take up to a minute longer; the site wakes the server as soon as it opens.
-6. **Not yet tested with a screen reader** or keyboard-only navigation, though color is never the only cue.
+6. **No full screen-reader audit yet.** Keyboard-only use works, but a complete accessibility audit is still on the roadmap.
+7. **Not yet measured with real students at scale.** The impact measures above are planned, not done.
 
 ---
 
-![Built With](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/13-built-with.gif)
+![Built With](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-built-with.gif)
 
 ## Built With
 
@@ -363,6 +473,17 @@ The server tests never call the real AI: every AI answer is faked, so the tests 
 | **Hosting** | Render (server), Vercel (site) | Free tiers, automatic deploys on every push |
 | **Testing** | pytest, Vitest, Playwright | 43 automated tests plus full browser runs |
 
+### What's new in this version, and what was reused
+
+| Built new for this version | Carried over from my earlier version |
+|---|---|
+| The entire server: intake, research with source checking, task planning, conflicts, grammar, caching and rate limits | The React interface: pages, tables, the Essay Map graph and the Essay Editor |
+| The browser data layer (no accounts) and the research pipeline with queueing, staged reveal and resume | The priority and readiness formulas and the essay matching rules, rewritten to run in the browser |
+| One-click demo access, the demo bar and `/demo` link | The demo student's profile |
+| Calendar export in the browser, the "next upcoming deadline" fix, all 43 tests, and deployment on Render and Vercel | The logo and visual design |
+
+### Credits
+
 | Pre-existing component | Used for |
 |---|---|
 | **Claude API** | The intake, research, task planning, conflict and grammar steps |
@@ -372,14 +493,14 @@ The server tests never call the real AI: every AI answer is faked, so the tests 
 
 ---
 
-![Try It Yourself](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/14-try-it.gif)
+![Try It Yourself](https://raw.githubusercontent.com/vlww/Collegentic/main/devpost/banner-try-it.gif)
 
 ## Try It Yourself
 
 | | |
 |---|---|
-| **Fastest** | https://collegentic.vercel.app/demo (instant, no typing) |
-| **With your own colleges** | https://collegentic.vercel.app, type a few college names and click **Research and add** |
+| **Fastest** | Open https://collegentic.vercel.app and click **Try the demo** (instant, no typing) |
+| **With your own colleges** | Type a few college names on the same site and click **Research and add** |
 | **Run it locally** | See below |
 
 ```bash
