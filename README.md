@@ -4,12 +4,7 @@
 
 **Your multi-agent research team for college applications.** Collegentic takes a list of college names, has a set of Claude agents research each college's official admissions pages, and turns the results into sourced requirements, one prioritized task list, per-college readiness scores, an essay reuse map and cross-college conflict alerts.
 
-| | |
-|---|---|
-| **Live site** | https://collegentic.vercel.app |
-| **One-click demo** | https://collegentic.vercel.app/demo (bundled data, no server or API calls needed) |
-| **Stack** | FastAPI + Claude API (server) · React 19 + TypeScript + Vite (client) · Render + Vercel |
-| **Tests** | 14 pytest + 29 Vitest, plus Playwright end-to-end runs |
+**Live site:** https://collegentic.vercel.app
 
 ---
 
@@ -417,7 +412,3 @@ render.yaml          Render blueprint
 - **Rate limiting is in memory and per instance**; running several instances would need a shared store.
 - **Requirements can change after research**; there's no scheduled re-research yet.
 - **No full screen-reader audit yet**; keyboard-only navigation has been smoke-tested.
-
-## Credits
-
-Claude API (Anthropic) for the agent steps; FastAPI, React, Vite, Tailwind CSS, Radix UI, d3-force and pdf.js; the "Maintanker" font by Salamahtype (personal-use license) for the logo and titles.
