@@ -215,7 +215,9 @@ export function Colleges() {
         <ResearchProgressBar progress={progress} />
       )}
       {isPlanning && <TaskPlanningProgressBar />}
-      {isEssaysOrDone && progress && <EssayProgressBar progress={progress} />}
+      {isEssaysOrDone && progress && !(pipelineFailed && progress.stage === "done") && (
+        <EssayProgressBar progress={progress} />
+      )}
 
       {pipelineFailed && (
         <Card className="border-warning/40">
