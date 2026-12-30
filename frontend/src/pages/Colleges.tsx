@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { AlertTriangle, Loader2, RefreshCw } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
@@ -149,8 +149,16 @@ export function Colleges() {
   // stays open. Harmless no-op for the Colleges-page-native AddCollegeForm
   // path (onLoadingChange already clears `submitting` right as the awaited
   // request resolves, at essentially the same moment).
+  // Only stop polling once this run has actually been seen working: right
+  // after a click, `progress` still holds the PREVIOUS run's "done", which
+  // used to stop polling before the new run's first save landed.
+  const sawRunning = useRef(false);
   useEffect(() => {
-    if (submitting && progress?.stage === "done" && !anyCollegeResearching) {
+    if (anyCollegeResearching || (progress !== null && progress.stage !== "done")) {
+      sawRunning.current = true;
+    }
+    if (submitting && sawRunning.current && progress?.stage === "done" && !anyCollegeResearching) {
+      sawRunning.current = false;
       setSubmitting(false);
     }
   }, [submitting, progress, anyCollegeResearching]);
@@ -178,6 +186,7 @@ export function Colleges() {
       );
     } finally {
       setResuming(false);
+      setSubmitting(false);
     }
   }
 
