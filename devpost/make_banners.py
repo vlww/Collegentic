@@ -172,6 +172,21 @@ ICONS = {
       <path d="M16 52 H234" {NS}/><g fill="{NAVY}" opacity=".5"><circle cx="38" cy="35" r="5"/><circle cx="56" cy="35" r="5"/><circle cx="74" cy="35" r="5"/></g>
       <path d="M106 82 L166 116 L106 150 Z" fill="{ORANGE}"/>
     </svg>""",
+    "cap": f"""<svg viewBox="0 0 250 200">
+      <path d="M125 30 L232 76 L125 122 L18 76 Z" {W} {N}/>
+      <path d="M64 96 V146 C64 166 186 166 186 146 V96" {W} {N}/>
+      <path d="M232 76 V132" {O}/><circle data-at=".6" cx="232" cy="140" r="9" fill="{ORANGE}"/>
+    </svg>""",
+    "gear": f"""<svg viewBox="0 0 250 200">
+      <circle cx="105" cy="104" r="46" {W} {N}/><circle cx="105" cy="104" r="16" {O}/>
+      <path d="M105 42 V30 M105 166 V178 M43 104 H31 M167 104 H179 M61 60 L52 51 M149 148 L158 157 M61 148 L52 157 M149 60 L158 51" {N}/>
+      <circle data-at=".5" cx="196" cy="50" r="24" {W} {O}/><path data-at=".5" d="M186 50 l7 7 l13 -14" {O}/>
+    </svg>""",
+    "spark": f"""<svg viewBox="0 0 250 200">
+      <path d="M125 18 L142 82 L206 100 L142 118 L125 182 L108 118 L44 100 L108 82 Z" {W} {N}/>
+      <path d="M125 62 L132 93 L163 100 L132 107 L125 138 L118 107 L87 100 L118 93 Z" fill="{ORANGE}"/>
+      <path data-at=".4" d="M206 30 V58 M192 44 H220" {O}/><path data-at=".7" d="M44 150 V172 M33 161 H55" {O}/>
+    </svg>""",
     "stack": f"""<svg viewBox="0 0 250 200">
       <path d="M125 18 L230 60 L125 102 L20 60 Z" {W} {O}/>
       <path d="M20 98 L125 140 L230 98" {N}/>
@@ -179,22 +194,25 @@ ICONS = {
     </svg>""",
 }
 
-# name, number, title (HTML), subtitle, icon, band label
+# file name, number, title (HTML), subtitle, icon, band label
 SECTIONS = [
-    ("01-inspiration", "01", "<span class='o'>Inspiration</span>", "I applied to college last year. This is the tool I wanted.", "bulb", "Why I built it"),
-    ("02-the-problem", "02", "The <span class='o'>Problem</span>", "One student, dozens of admissions pages, no clear next step.", "tabs", "Tabs open"),
-    ("03-what-it-does", "03", "What It <span class='o'>Does</span>", "College names in, one prioritized plan out.", "flow", "Plan ready"),
-    ("04-how-it-works", "04", "How It <span class='o'>Works</span>", "A team of AI agents, each with one job.", "agents", "Agents finished"),
-    ("05-essay-map", "05", "The Essay <span class='o'>Map</span>", "One strong draft can answer several prompts.", "map", "Drafts matched"),
-    ("06-trust", "06", "Trust <span class='amp'>&amp;</span> <span class='o'>Privacy</span>", "Official sources, honest uncertainty, no accounts.", "shield", "Sources checked"),
-    ("07-business-plan", "07", "Business <span class='o'>Plan</span>", "Free for students, sustained by schools and counselors.", "growth", "Growing"),
-    ("08-next-steps", "08", "The Next <span class='o'>Three Months</span>", "From a working product to real students using it.", "next", "Roadmap"),
-    ("09-testing", "09", "Testing <span class='amp'>&amp;</span> <span class='o'>Results</span>", "Tested in code, and on real colleges.", "tests", "Tests passing"),
-    ("10-accessibility", "10", "Ease of <span class='o'>Use</span>", "No account, no setup, plain language, one next step.", "access", "Clarity"),
-    ("11-learnings", "11", "What I <span class='o'>Learned</span>", "Rebuilding taught me as much as building.", "learn", "Lessons logged"),
-    ("12-limitations", "12", "<span class='o'>Limitations</span>", "What Collegentic can't do yet, stated plainly.", "caution", "Known gaps"),
-    ("13-built-with", "13", "Built <span class='o'>With</span>", "Claude, FastAPI, React and a lot of testing.", "stack", "Deployed"),
-    ("14-try-it", "14", "Try It <span class='o'>Yourself</span>", "Live site, one-click demo, or run it locally.", "launch", "Loading demo"),
+    ("banner-inspiration", "01", "<span class='o'>Inspiration</span>", "I applied to college last year. This is the tool I wanted.", "bulb", "Why I built it"),
+    ("banner-the-problem", "02", "The <span class='o'>Problem</span>", "One student, dozens of admissions pages, no clear next step.", "tabs", "Tabs open"),
+    ("banner-what-it-does", "03", "What It <span class='o'>Does</span>", "College names in, one prioritized plan out.", "flow", "Plan ready"),
+    ("banner-learning-value", "04", "Learning <span class='o'>Value</span>", "Students learn how applications work while they plan.", "cap", "Understanding"),
+    ("banner-how-it-works", "05", "How It <span class='o'>Works</span>", "A team of AI agents, each with one job.", "agents", "Agents finished"),
+    ("banner-engineering", "06", "Engineering <span class='o'>Deep Dive</span>", "Reliable agents, fast pipelines, private state.", "gear", "Systems check"),
+    ("banner-different", "07", "What Makes It <span class='o'>Different</span>", "Research, planning and essays in one place, with sources.", "spark", "Originality"),
+    ("banner-essay-map", "08", "The Essay <span class='o'>Map</span>", "One strong draft can answer several prompts.", "map", "Drafts matched"),
+    ("banner-trust", "09", "Trust <span class='amp'>&amp;</span> <span class='o'>Privacy</span>", "Official sources, honest uncertainty, no accounts.", "shield", "Sources checked"),
+    ("banner-inclusive", "10", "Inclusive <span class='o'>Design</span>", "Plain language, keyboard friendly, light on data.", "access", "For every student"),
+    ("banner-business-plan", "11", "Business <span class='o'>Plan</span>", "Free for students, sustained by schools and counselors.", "growth", "Growing"),
+    ("banner-testing", "12", "Testing <span class='amp'>&amp;</span> <span class='o'>Results</span>", "Tested in code, and on real colleges.", "tests", "Tests passing"),
+    ("banner-next-steps", "13", "The Next <span class='o'>Three Months</span>", "From a working product to real students using it.", "next", "Roadmap"),
+    ("banner-learnings", "14", "What I <span class='o'>Learned</span>", "Rebuilding taught me as much as building.", "learn", "Lessons logged"),
+    ("banner-limitations", "15", "<span class='o'>Limitations</span>", "What Collegentic can't do yet, stated plainly.", "caution", "Known gaps"),
+    ("banner-built-with", "16", "Built <span class='o'>With</span>", "What I built, what I reused, and who to credit.", "stack", "Deployed"),
+    ("banner-try-it", "17", "Try It <span class='o'>Yourself</span>", "Live site, one-click demo, or run it locally.", "launch", "Loading demo"),
 ]
 
 HERO = f"""<!doctype html><html><head><meta charset="utf-8"><style>
