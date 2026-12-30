@@ -1,181 +1,134 @@
 # Collegentic
 
-Collegentic is an autonomous college-application platform that utilizes Agentic AI to reduce the workload for students. It incorporates a multi-agent system (Google ADK +
-Gemini) to research college requirements from official sources, detect
-conflicts across schools, match existing essay ideas to new prompts, prioritize
-tasks, and maintain a concise dashboard. Built for Google Cloud's All
-Things Agentic Hackathon in the Taskmaster track.
+Collegentic is an AI college-application planner for high school students.
+Tell it the colleges you're applying to, and AI agents research every
+school's official admissions pages, turn the deadlines and requirements into
+one prioritized task list, flag clashes between schools, and show which of
+your existing essays you can reuse. Instead of dozens of admissions tabs, you
+get **one clear next step**.
 
-## Hosted Link
+## Try it
 
-**https://collegentic-git-74535340651.europe-west1.run.app**
+- **Live site:** _add the Vercel link here after deploying_
+- **Demo:** click **Try the demo** on the first screen, the bar at the top of
+  any page, or go straight to `/demo`. It loads a fictional student with 6
+  colleges, essays in progress, mixed recommender status and a real
+  cross-college conflict, instantly, with no typing and no wait.
+- **Your own colleges:** type them in plain words ("ut austin, georgia tech
+  and rice") and watch the research fill in the table live.
 
-Enter any college names you want to watch the
-real research pipeline run live! You can also click **Try Demo Mode** on the landing
-screen for a pre-seeded profile including 6 colleges, a real recommendation conflict,
-and overlapping essay prompts with zero wait.
+No account is needed. A student's data is saved only in their own browser;
+the server never stores anything about them.
 
-> The hosted instance may take a few minutes to load when you first run it as the Cloud Run service may scale down when it isn't being used.
-> Additionally, the platform may run a little slower than a local build, as I capped
-> `max-instances` at 3 to control costs and reduce the risk of going over budget.
-> Thanks for your understanding!
+## How it works
 
-## Run it Locally
-
-### Prerequisites
-
-- [`uv`](https://docs.astral.sh/uv/getting-started/installation/) (Python
-  package/tool manager)
-- Node.js 20+ and `npm`
-- [`gcloud` CLI](https://cloud.google.com/sdk/docs/install)
-- A GCP project with billing enabled
-
-### 1. GCP project
-
-```bash
-gcloud projects create YOUR_PROJECT_ID
-gcloud config set project YOUR_PROJECT_ID
-
-gcloud services enable \
-  aiplatform.googleapis.com \
-  firestore.googleapis.com \
-  run.googleapis.com \
-  cloudbuild.googleapis.com \
-  secretmanager.googleapis.com \
-  artifactregistry.googleapis.com
-
-gcloud firestore databases create --location=us-central1
-
-gcloud auth application-default login
+```mermaid
+flowchart LR
+  B[Browser<br/>React app + all student data] -- college names --> S[API server<br/>FastAPI]
+  S -- Claude + web search --> C[(Claude API)]
+  S -- research, tasks, conflicts, grammar --> B
 ```
 
-### 2. Install `agents-cli`
+When a student adds colleges, the app runs a pipeline and logs each step on
+the **Agent Activity** page:
 
-```bash
-uv tool install google-agents-cli
+| Step | What it does | Runs on |
+|---|---|---|
+| College intake | Turns the student's message into official college names ("gt" becomes Georgia Institute of Technology) | Claude |
+| Research | Searches each college's official admissions pages and records every deadline, essay prompt, testing policy and recommendation rule, with sources. Three colleges at a time. | Claude + web search |
+| Task planning | Turns each college's requirements into one concrete task each | Claude |
+| Readiness | Scores how ready each application is (essays 50%, recommenders 20%, testing 20%, time left 10%) | Rules, in the browser |
+| Priorities | Ranks every task by deadline, workload, importance and blockers | Rules, in the browser |
+| Essay matching | Finds essays the student can adapt for new prompts | Rules, in the browser |
+| Conflicts | Flags clashes across schools: bunched deadlines, too few recommenders, clashing rules | Rules + Claude |
+
+Design choices:
+
+- **Sources you can check.** Every requirement links to the pages it came
+  from, and the server drops any source Claude didn't actually open.
+  Uncertain findings are marked "to verify" instead of guessed.
+- **Scores you can explain.** Priority and readiness are plain formulas (see
+  [`frontend/src/lib/scoring.ts`](frontend/src/lib/scoring.ts)), and every
+  score comes with the facts behind it.
+- **Research is cached.** Each college is researched once per server, and
+  [`server/scripts/prewarm.py`](server/scripts/prewarm.py) can fill a
+  ready-made dataset of popular colleges so they load instantly.
+- **Calendar export.** Every deadline downloads as an `.ics` file with
+  reminders, for Google Calendar, Apple Calendar or Outlook.
+- **Grammar check.** The Essay Editor flags grammar, spelling and
+  punctuation only, never tone or content. Collegentic never writes essays.
+
+## Project layout
+
+```
+frontend/          React + TypeScript + Vite (deployed on Vercel)
+  src/lib/
+    store.ts         the student's data, saved in the browser
+    pipeline.ts      the research pipeline above
+    scoring.ts       priority and readiness formulas
+    essayMatching.ts essay reuse matching
+    calendar.ts      .ics export
+    demo.ts          the demo student
+server/            FastAPI + Claude API (deployed on Render)
+  app/
+    research.py      college research with web search
+    planning.py      task planning
+    intake.py        reading the student's list of colleges
+    conflicts.py     cross-college conflicts
+    grammar.py       Essay Editor grammar check
+  data/colleges.json ready-made research dataset (optional)
+render.yaml        Render blueprint for the server
 ```
 
-### 3. Configure the backend
+## Run it locally
+
+You need Python 3.11+, Node.js 20+ and a Claude API key from
+[console.anthropic.com](https://console.anthropic.com).
+
+Server:
 
 ```bash
-cd agent
-cp .env.example .env
-
-uv sync
+cd server
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env        # then paste your ANTHROPIC_API_KEY into .env
+uvicorn app.main:app --reload --port 8000
 ```
 
-### 4. Run it locally
+Frontend (new terminal):
 
-Backend:
-```bash
-cd agent
-uv run uvicorn app.fast_api_app:app --reload --port 8000
-```
-
-Frontend:
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open the URL Vite prints (typically `http://localhost:5173`). Its dev
-server proxies `/api/*` to the backend on port 8000, so both need to be
-running.
+Open the URL Vite prints (usually http://localhost:5173). The demo works
+even without the server; adding your own colleges needs it.
 
-## How Collegentic Works
-
-A student names the colleges they're applying to (natural language, or a
-short list). `orchestrator_agent` parses that into a clean list and hands the
-real work to a multi-stage pipeline as a single tool call, every requested
-college researched concurrently:
-
-1. Identify which named colleges are new vs. already tracked, resolving
-   casual input ("MIT", "UIUC", "Cal", etc.) to the full college name.
-2. Research each new college from official sources (`google_search`,
-   admissions/financial-aid pages preferred over secondary sources). A fast
-   branding/deadlines pass and a broader, slower requirements pass run
-   concurrently for each college.
-3. Extract structured, sourced requirements from the broader pass, with a
-   confidence-checking refinement loop that does one targeted follow-up
-   search when a finding is uncertain, rather than guessing.
-4. Plan tasks from the full requirement set, categorized by type (essay,
-   testing, recommendations, etc.) so they can be filtered.
-5. Score priority for every task and score readiness for every college,
-   both via a deterministic algorithm in code, with Gemini adding a
-   plain-language explanation on top.
-6. Detect conflicts across colleges (recommendation policy differences,
-   deadline clustering, etc.) and match the student's existing essays against
-   new prompts, concurrently, since neither depends on the other. Essay
-   matching is plain deterministic Python (keyword-bucket categorization),
-   not an LLM call.
-
-The Essay Editor (a grammar/spelling checker on the Essays page) is the one
-place a Gemma model runs. Gemma takes a fast first pass, then Gemini 3.6
-Flash always does its own independent check regardless of what Gemma finds.
-
-Full architecture diagrams (system + full agent pipeline + essay matching +
-the Essay Editor's grammar check) are in
-[`docs/architecture-diagram.md`](docs/architecture-diagram.md). A shorter overview can be found in [`docs/concise-architecture-diagram.pdf`](docs/concise-architecture-diagram.pdf) The full
-technical spec, every scoring formula, every Firestore schema, and the
-build-by-build record of what was found and fixed, is in
-[`.agents-cli-spec.md`](.agents-cli-spec.md).
-
-![System / deployment diagram](docs/assets/architecture-01-deployment.png)
-
-## Project layout
-
-```
-agent/
-  app/
-    sub_agents/            # orchestrator_agent + the college-research pipeline (see docs/architecture-diagram.md)
-    tools/                 # firestore_tools.py, scoring.py (deterministic formulas)
-    api.py                 # REST routes, mounted at /api
-    fast_api_app.py        # ADK app + REST routes + bundled frontend, one Cloud Run service
-  tests/
-    unit/  integration/    # pytest: code correctness, not agent behavior
-    eval/                  # agents-cli eval: agent behavior, LLM-judged
-  scripts/build_frontend.sh  # builds frontend/, stages it for the Docker build
-  Dockerfile
-frontend/
-  src/
-    pages/  components/  lib/api.ts
-docs/
-  architecture-diagram.md
-  assets/                  # blueprint-style architecture diagram images
-.agents-cli-spec.md         # full technical spec + build-by-build findings log
-```
-
-## Deployment
-
-The frontend is bundled into the same Cloud Run service as the backend: one
-image, one URL, no separate frontend host.
-
-The hosted instance above deploys itself. [`cloudbuild.yaml`](cloudbuild.yaml)
-is wired to a Cloud Build trigger that rebuilds and redeploys the
-`collegentic-git` service on every push to `main`, staging `frontend/` into
-`agent/frontend_dist` before building `agent/Dockerfile`. (Cloud Build's own
-console-generated trigger assumes a root-level Dockerfile; this repo has
-`frontend/` and `agent/` as siblings instead, so the build script stages
-things first.)
-
-To deploy your own copy manually instead, `agents-cli deploy` builds from
-`agent/`, which doesn't see `frontend/` as a sibling directory, so build the
-frontend first:
+## Tests
 
 ```bash
-cd agent
-./scripts/build_frontend.sh
-agents-cli deploy --memory 1Gi --cpu 1 --min-instances 0 --max-instances 3
+cd server && pip install -r requirements-dev.txt && pytest   # server: research cleanup, fallbacks, caching, rate limits
+cd frontend && npm test                                       # scoring, essay matching, calendar, demo data
 ```
 
-`agents-cli deploy` always deploys as auth-required; there's no flag to make
-it public. If you want the URL publicly viewable (e.g. for a demo link),
-grant it after deploying:
+The server tests never call Claude: every AI answer is faked, so they check
+what the server does with Claude's output.
 
-```bash
-gcloud run services add-iam-policy-binding agent \
-  --region us-central1 \
-  --member="allUsers" \
-  --role="roles/run.invoker"
-```
+## Deploy
+
+**Server on Render.** In the Render dashboard choose **New > Blueprint**,
+pick this repo (it reads [`render.yaml`](render.yaml)), and paste your
+`ANTHROPIC_API_KEY`. Optionally set `ALLOWED_ORIGINS` to your Vercel URL.
+Free Render servers sleep when idle; the site pings the server as soon as it
+opens, so it's usually awake by the time a student submits.
+
+**Frontend on Vercel.** Import the repo, set the root directory to
+`frontend`, and add the environment variable `VITE_API_URL` with your Render
+URL (e.g. `https://collegentic-api.onrender.com`).
+
+Optional settings for the server: `ANTHROPIC_MODEL` (default
+`claude-sonnet-5-5`, used for research), `ANTHROPIC_FAST_MODEL` (default
+`claude-haiku-5-5`, used for the other steps), `RESEARCH_PER_HOUR` and
+`AI_CALLS_PER_HOUR` (per-network limits that keep API costs in check).
