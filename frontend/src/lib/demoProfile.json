@@ -1,0 +1,1672 @@
+{
+ "capturedAt": "2026-12-30T10:48:52.318183+00:00",
+ "colleges": [
+  {
+   "id": "f765b234e08b49e88148",
+   "name": "MIT",
+   "aliases": [],
+   "applicationType": null,
+   "schoolColors": {
+    "primary": "#750014",
+    "secondary": "#8B959E"
+   },
+   "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/4/44/MIT_Seal.svg/330px-MIT_Seal.svg.png",
+   "status": "Planning",
+   "deadlines": {
+    "ea": "2027-03-14T10:48:52.318183Z",
+    "ed": null,
+    "rd": "2027-05-14T10:48:52.318183Z",
+    "financialAid": null
+   },
+   "readiness": {
+    "score": 57.0,
+    "breakdown": {
+     "essays": 41.7,
+     "recommendations": 50.0,
+     "testing": 100.0,
+     "deadline": 61.7
+    },
+    "explanation": "essays 42% complete; recommendations 50% complete; testing 100% complete; deadline is 74 day(s) away; 1 requirement(s) still need research verification",
+    "computedAt": "2026-12-30T10:48:52.318183Z"
+   },
+   "priority": 0.0,
+   "lastResearchedAt": null,
+   "createdAt": "2026-12-30T10:48:46.318183Z",
+   "researching": false,
+   "researchStage": null
+  },
+  {
+   "id": "893cc68c14c64d5fb570",
+   "name": "Princeton University",
+   "aliases": [],
+   "applicationType": null,
+   "schoolColors": {
+    "primary": "#E77500",
+    "secondary": "#000000"
+   },
+   "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Princeton_seal.svg/330px-Princeton_seal.svg.png",
+   "status": "Planning",
+   "deadlines": {
+    "ea": "2027-03-14T10:48:52.318183Z",
+    "ed": null,
+    "rd": "2027-05-14T10:48:52.318183Z",
+    "financialAid": null
+   },
+   "readiness": {
+    "score": 31.2,
+    "breakdown": {
+     "essays": 0.0,
+     "recommendations": 25.0,
+     "testing": 100.0,
+     "deadline": 61.7
+    },
+    "explanation": "essays 0% complete; recommendations 25% complete; testing 100% complete; deadline is 74 day(s) away",
+    "computedAt": "2026-12-30T10:48:52.318183Z"
+   },
+   "priority": 0.0,
+   "lastResearchedAt": null,
+   "createdAt": "2026-12-30T10:48:47.318183Z",
+   "researching": false,
+   "researchStage": null
+  },
+  {
+   "id": "37e1415892a545b3a896",
+   "name": "Stanford University",
+   "aliases": [],
+   "applicationType": null,
+   "schoolColors": {
+    "primary": "#8C1515",
+    "secondary": null
+   },
+   "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Seal_of_Leland_Stanford_Junior_University.svg/330px-Seal_of_Leland_Stanford_Junior_University.svg.png",
+   "status": "Planning",
+   "deadlines": {
+    "ea": "2027-03-14T10:48:52.318183Z",
+    "ed": null,
+    "rd": "2027-05-18T10:48:52.318183Z",
+    "financialAid": null
+   },
+   "readiness": {
+    "score": 36.2,
+    "breakdown": {
+     "essays": 0.0,
+     "recommendations": 50.0,
+     "testing": 100.0,
+     "deadline": 61.7
+    },
+    "explanation": "essays 0% complete; recommendations 50% complete; testing 100% complete; deadline is 74 day(s) away",
+    "computedAt": "2026-12-30T10:48:52.318183Z"
+   },
+   "priority": 0.0,
+   "lastResearchedAt": null,
+   "createdAt": "2026-12-30T10:48:48.318183Z",
+   "researching": false,
+   "researchStage": null
+  },
+  {
+   "id": "2afe7f18d4ee4d4b9bdb",
+   "name": "Rice University",
+   "aliases": [],
+   "applicationType": null,
+   "schoolColors": {
+    "primary": "#00205B",
+    "secondary": "#7C7E7F"
+   },
+   "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/c/c7/Rice_University_seal.svg/330px-Rice_University_seal.svg.png",
+   "status": "Planning",
+   "deadlines": {
+    "ea": null,
+    "ed": "2027-03-14T10:48:52.318183Z",
+    "rd": "2027-05-17T10:48:52.318183Z",
+    "financialAid": null
+   },
+   "readiness": {
+    "score": 35.8,
+    "breakdown": {
+     "essays": 19.3,
+     "recommendations": 0.0,
+     "testing": 100.0,
+     "deadline": 61.7
+    },
+    "explanation": "essays 19% complete; recommendations 0% complete; testing 100% complete; deadline is 74 day(s) away",
+    "computedAt": "2026-12-30T10:48:52.318183Z"
+   },
+   "priority": 0.0,
+   "lastResearchedAt": null,
+   "createdAt": "2026-12-30T10:48:49.318183Z",
+   "researching": false,
+   "researchStage": null
+  },
+  {
+   "id": "2e204ea989d8475fa90a",
+   "name": "University of Texas at Austin",
+   "aliases": [],
+   "applicationType": null,
+   "schoolColors": {
+    "primary": "#BF5700",
+    "secondary": "#FFFFFF"
+   },
+   "logoUrl": "https://logobrands.com/cdn/shop/collections/Texas_7a475bd3-63d9-4047-8911-c66b8e8bba9c.png",
+   "status": "Planning",
+   "deadlines": {
+    "ea": null,
+    "ed": null,
+    "rd": "2027-04-09T10:48:52.318183Z",
+    "financialAid": null
+   },
+   "readiness": {
+    "score": 69.6,
+    "breakdown": {
+     "essays": 42.5,
+     "recommendations": 100.0,
+     "testing": 100.0,
+     "deadline": 83.3
+    },
+    "explanation": "essays 42% complete; recommendations 100% complete; testing 100% complete; deadline is 100 day(s) away",
+    "computedAt": "2026-12-30T10:48:52.318183Z"
+   },
+   "priority": 0.0,
+   "lastResearchedAt": null,
+   "createdAt": "2026-12-30T10:48:50.318183Z",
+   "researching": false,
+   "researchStage": null
+  },
+  {
+   "id": "ee5d43c432de44ca97b0",
+   "name": "Harvard University",
+   "aliases": [],
+   "applicationType": null,
+   "schoolColors": {
+    "primary": "#A51C30",
+    "secondary": "#1E1E1E"
+   },
+   "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Harvard_University_coat_of_arms.svg/330px-Harvard_University_coat_of_arms.svg.png",
+   "status": "Planning",
+   "deadlines": {
+    "ea": "2027-03-14T10:48:52.318183Z",
+    "ed": null,
+    "rd": "2027-05-14T10:48:52.318183Z",
+    "financialAid": null
+   },
+   "readiness": {
+    "score": 26.2,
+    "breakdown": {
+     "essays": 0.0,
+     "recommendations": 0.0,
+     "testing": 100.0,
+     "deadline": 61.7
+    },
+    "explanation": "essays 0% complete; recommendations 0% complete; testing 100% complete; deadline is 74 day(s) away",
+    "computedAt": "2026-12-30T10:48:52.318183Z"
+   },
+   "priority": 0.0,
+   "lastResearchedAt": null,
+   "createdAt": "2026-12-30T10:48:51.318183Z",
+   "researching": false,
+   "researchStage": null
+  }
+ ],
+ "requirements": [
+  {
+   "id": "20c4b5227068476198da",
+   "collegeId": "f765b234e08b49e88148",
+   "type": "essay",
+   "description": "Personal Statement (Common App): tell your story.",
+   "required": true,
+   "status": "NearlyComplete",
+   "completionPercentage": 85.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "e453c309269e4752bec5"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "787b83d4d7ec4098a686",
+   "collegeId": "f765b234e08b49e88148",
+   "type": "essay",
+   "description": "Why MIT: what do you hope to explore? (250-word limit)",
+   "required": true,
+   "status": "InProgress",
+   "completionPercentage": 40.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "65df4be5e1f4453da8d4"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "133c900deeba4dd1bed2",
+   "collegeId": "f765b234e08b49e88148",
+   "type": "essay",
+   "description": "Describe the world you come from. (250-word limit)",
+   "required": true,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "1dc389cba8034404b58b"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "d201f7ee0f9a4356b44a",
+   "collegeId": "f765b234e08b49e88148",
+   "type": "recommendation",
+   "description": "2 letters: one from a math/science teacher, one from a humanities teacher.",
+   "required": true,
+   "status": "Planning",
+   "completionPercentage": 15.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "59e1b1588b5340d78444"
+   ],
+   "studentNotes": null,
+   "recommendationCount": 2
+  },
+  {
+   "id": "2e4e7626370145a3a23c",
+   "collegeId": "f765b234e08b49e88148",
+   "type": "testing",
+   "description": "SAT/ACT test-optional for this cycle, policy has shifted year to year, worth confirming before relying on it.",
+   "required": false,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "low",
+   "needsVerification": true,
+   "sourceIds": [
+    "eebecc40572342148e0a"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "60deb20d0bec47009dd9",
+   "collegeId": "f765b234e08b49e88148",
+   "type": "portfolio",
+   "description": "Optional portfolio for arts/design applicants.",
+   "required": false,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "9f5ac9d1dfc946029613"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "b083ac2fa31f4e73bb04",
+   "collegeId": "893cc68c14c64d5fb570",
+   "type": "essay",
+   "description": "Your Voice: Princeton essay on your community. (250-word limit)",
+   "required": true,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "1a60e864c1524057b1d9"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "e05de67bd8cf4afd80b7",
+   "collegeId": "893cc68c14c64d5fb570",
+   "type": "essay",
+   "description": "Extracurricular activity essay. (150-word limit)",
+   "required": true,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "a519f503e37e49f58c84"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "d406e227ed404ea08159",
+   "collegeId": "893cc68c14c64d5fb570",
+   "type": "recommendation",
+   "description": "2 teacher recommendations, one from a STEM class, one from humanities or social science.",
+   "required": true,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "d0084a60a4ff4e55b76f"
+   ],
+   "studentNotes": null,
+   "recommendationCount": 2
+  },
+  {
+   "id": "ac74e204f9254ae99806",
+   "collegeId": "893cc68c14c64d5fb570",
+   "type": "financial_aid",
+   "description": "CSS Profile due with application.",
+   "required": true,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "fe97b5af78734a12aff6"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "d789655e66864d878dc2",
+   "collegeId": "37e1415892a545b3a896",
+   "type": "essay",
+   "description": "Short essay: what matters to you, and why? (250-word limit)",
+   "required": true,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "eefa56da93b347dcbeea"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "76653c9136fb4141932f",
+   "collegeId": "37e1415892a545b3a896",
+   "type": "essay",
+   "description": "Roommate letter. (250-word limit)",
+   "required": true,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "8b1408b072064a3185f9"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "659ab6f871b84f82b0ef",
+   "collegeId": "37e1415892a545b3a896",
+   "type": "recommendation",
+   "description": "One recommendation from a core academic subject teacher, plus one from your counselor.",
+   "required": true,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "cbf78760ba4e4db4bca6"
+   ],
+   "studentNotes": null,
+   "recommendationCount": 2
+  },
+  {
+   "id": "cd4e351fe1d64340ad0f",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "type": "essay",
+   "description": "Why Rice? (150-word limit)",
+   "required": true,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "29c028a6d16d4432a7d7"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "40a50deb362449588cad",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "type": "essay",
+   "description": "Community essay: describe a community you belong to. (500-word limit)",
+   "required": true,
+   "status": "InProgress",
+   "completionPercentage": 45.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "b7a8b7eca2ba45b1b369"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "8c7e15e6ae3b48be8b7c",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "type": "essay",
+   "description": "The Rice Box (optional creative supplement).",
+   "required": false,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "d034a89b377f4a6ebbc6"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "101ea69a91c944a3a52b",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "type": "recommendation",
+   "description": "1 counselor recommendation + 2 academic teacher evaluations.",
+   "required": true,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "4541c5e467864715b116"
+   ],
+   "studentNotes": null,
+   "recommendationCount": 3
+  },
+  {
+   "id": "2cdb3280c9b74c288f6b",
+   "collegeId": "2e204ea989d8475fa90a",
+   "type": "essay",
+   "description": "Common App or ApplyTexas personal essay.",
+   "required": true,
+   "status": "NearlyComplete",
+   "completionPercentage": 85.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "a1141e1d6ac943148327"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "54ac5a534e134e8695fc",
+   "collegeId": "2e204ea989d8475fa90a",
+   "type": "essay",
+   "description": "Short answer: why your intended major? (250-word limit)",
+   "required": true,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "36a64d86790148d99e5b"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "ab30a061c89546a1ba25",
+   "collegeId": "ee5d43c432de44ca97b0",
+   "type": "essay",
+   "description": "Why do you want to attend Harvard? (optional)",
+   "required": false,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "1e2f8b1099254a3abd5e"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "cda28cddb2d64823b628",
+   "collegeId": "ee5d43c432de44ca97b0",
+   "type": "essay",
+   "description": "Optional: describe a community you belong to and your role in it.",
+   "required": false,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "201e5556fc18431787d9"
+   ],
+   "studentNotes": null,
+   "recommendationCount": null
+  },
+  {
+   "id": "5dcba2ee15bf491d962b",
+   "collegeId": "ee5d43c432de44ca97b0",
+   "type": "recommendation",
+   "description": "2 teacher recommendations, ideally from different academic areas.",
+   "required": true,
+   "status": "NotStarted",
+   "completionPercentage": 0.0,
+   "deadline": null,
+   "dependencies": [],
+   "category": null,
+   "confidence": "high",
+   "needsVerification": false,
+   "sourceIds": [
+    "52f734b78eb74ebf8c81"
+   ],
+   "studentNotes": null,
+   "recommendationCount": 2
+  }
+ ],
+ "researchSources": [
+  {
+   "id": "e453c309269e4752bec5",
+   "collegeId": "f765b234e08b49e88148",
+   "url": "https://mit.edu/admissions",
+   "title": "MIT Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "65df4be5e1f4453da8d4",
+   "collegeId": "f765b234e08b49e88148",
+   "url": "https://mit.edu/admissions",
+   "title": "MIT Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "1dc389cba8034404b58b",
+   "collegeId": "f765b234e08b49e88148",
+   "url": "https://mit.edu/admissions",
+   "title": "MIT Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "59e1b1588b5340d78444",
+   "collegeId": "f765b234e08b49e88148",
+   "url": "https://mit.edu/admissions",
+   "title": "MIT Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "eebecc40572342148e0a",
+   "collegeId": "f765b234e08b49e88148",
+   "url": "https://forums.example.edu/threads/testing-policy-2025",
+   "title": "Admissions forum thread (unofficial)",
+   "dateResearched": "2025-11-15T10:48:52.318183Z",
+   "official": false,
+   "confidence": "low",
+   "excerpt": "A poster claims testing became 'recommended' again, but no admissions-office page confirms this."
+  },
+  {
+   "id": "9f5ac9d1dfc946029613",
+   "collegeId": "f765b234e08b49e88148",
+   "url": "https://mit.edu/admissions",
+   "title": "MIT Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "1a60e864c1524057b1d9",
+   "collegeId": "893cc68c14c64d5fb570",
+   "url": "https://princetonuniversity.edu/admissions",
+   "title": "Princeton University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "a519f503e37e49f58c84",
+   "collegeId": "893cc68c14c64d5fb570",
+   "url": "https://princetonuniversity.edu/admissions",
+   "title": "Princeton University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "d0084a60a4ff4e55b76f",
+   "collegeId": "893cc68c14c64d5fb570",
+   "url": "https://princetonuniversity.edu/admissions",
+   "title": "Princeton University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "fe97b5af78734a12aff6",
+   "collegeId": "893cc68c14c64d5fb570",
+   "url": "https://princetonuniversity.edu/admissions",
+   "title": "Princeton University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "eefa56da93b347dcbeea",
+   "collegeId": "37e1415892a545b3a896",
+   "url": "https://stanforduniversity.edu/admissions",
+   "title": "Stanford University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "8b1408b072064a3185f9",
+   "collegeId": "37e1415892a545b3a896",
+   "url": "https://stanforduniversity.edu/admissions",
+   "title": "Stanford University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "cbf78760ba4e4db4bca6",
+   "collegeId": "37e1415892a545b3a896",
+   "url": "https://stanforduniversity.edu/admissions",
+   "title": "Stanford University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "29c028a6d16d4432a7d7",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "url": "https://riceuniversity.edu/admissions",
+   "title": "Rice University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "b7a8b7eca2ba45b1b369",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "url": "https://riceuniversity.edu/admissions",
+   "title": "Rice University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "d034a89b377f4a6ebbc6",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "url": "https://riceuniversity.edu/admissions",
+   "title": "Rice University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "4541c5e467864715b116",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "url": "https://riceuniversity.edu/admissions",
+   "title": "Rice University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "a1141e1d6ac943148327",
+   "collegeId": "2e204ea989d8475fa90a",
+   "url": "https://universityoftexasataustin.edu/admissions",
+   "title": "University of Texas at Austin Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "36a64d86790148d99e5b",
+   "collegeId": "2e204ea989d8475fa90a",
+   "url": "https://universityoftexasataustin.edu/admissions",
+   "title": "University of Texas at Austin Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "1e2f8b1099254a3abd5e",
+   "collegeId": "ee5d43c432de44ca97b0",
+   "url": "https://harvarduniversity.edu/admissions",
+   "title": "Harvard University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "201e5556fc18431787d9",
+   "collegeId": "ee5d43c432de44ca97b0",
+   "url": "https://harvarduniversity.edu/admissions",
+   "title": "Harvard University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  },
+  {
+   "id": "52f734b78eb74ebf8c81",
+   "collegeId": "ee5d43c432de44ca97b0",
+   "url": "https://harvarduniversity.edu/admissions",
+   "title": "Harvard University Admissions",
+   "dateResearched": "2026-12-16T10:48:52.318183Z",
+   "official": true,
+   "confidence": "high",
+   "excerpt": null
+  }
+ ],
+ "essayPrompts": [
+  {
+   "id": "b12cada9cee64d7e88e7",
+   "collegeId": "f765b234e08b49e88148",
+   "text": "tell your story.",
+   "wordLimit": null,
+   "required": true,
+   "category": null,
+   "requirementId": "20c4b5227068476198da"
+  },
+  {
+   "id": "1c79cf1ab3b04a0295fc",
+   "collegeId": "f765b234e08b49e88148",
+   "text": "what do you hope to explore? (250-word limit)",
+   "wordLimit": null,
+   "required": true,
+   "category": null,
+   "requirementId": "787b83d4d7ec4098a686"
+  },
+  {
+   "id": "8c1d4bf841af48a8818e",
+   "collegeId": "f765b234e08b49e88148",
+   "text": "Describe the world you come from. (250-word limit)",
+   "wordLimit": null,
+   "required": true,
+   "category": null,
+   "requirementId": "133c900deeba4dd1bed2"
+  },
+  {
+   "id": "f0238fe5602c47d9aa51",
+   "collegeId": "893cc68c14c64d5fb570",
+   "text": "Princeton essay on your community. (250-word limit)",
+   "wordLimit": null,
+   "required": true,
+   "category": null,
+   "requirementId": "b083ac2fa31f4e73bb04"
+  },
+  {
+   "id": "ae262f41add84807ae3c",
+   "collegeId": "893cc68c14c64d5fb570",
+   "text": "Extracurricular activity essay. (150-word limit)",
+   "wordLimit": null,
+   "required": true,
+   "category": null,
+   "requirementId": "e05de67bd8cf4afd80b7"
+  },
+  {
+   "id": "921b97bffa8449ecb97b",
+   "collegeId": "37e1415892a545b3a896",
+   "text": "what matters to you, and why? (250-word limit)",
+   "wordLimit": null,
+   "required": true,
+   "category": null,
+   "requirementId": "d789655e66864d878dc2"
+  },
+  {
+   "id": "fb3a740a8de74d789e5e",
+   "collegeId": "37e1415892a545b3a896",
+   "text": "Roommate letter. (250-word limit)",
+   "wordLimit": null,
+   "required": true,
+   "category": null,
+   "requirementId": "76653c9136fb4141932f"
+  },
+  {
+   "id": "62643405023c4c5db460",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "text": "Why Rice? (150-word limit)",
+   "wordLimit": null,
+   "required": true,
+   "category": null,
+   "requirementId": "cd4e351fe1d64340ad0f"
+  },
+  {
+   "id": "f1fcfe1c57f141f199e0",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "text": "describe a community you belong to. (500-word limit)",
+   "wordLimit": null,
+   "required": true,
+   "category": null,
+   "requirementId": "40a50deb362449588cad"
+  },
+  {
+   "id": "417108f4b0f44edaa45f",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "text": "The Rice Box (optional creative supplement).",
+   "wordLimit": null,
+   "required": false,
+   "category": null,
+   "requirementId": "8c7e15e6ae3b48be8b7c"
+  },
+  {
+   "id": "39a3b151ff804ae7925d",
+   "collegeId": "2e204ea989d8475fa90a",
+   "text": "Common App or ApplyTexas personal essay.",
+   "wordLimit": null,
+   "required": true,
+   "category": null,
+   "requirementId": "2cdb3280c9b74c288f6b"
+  },
+  {
+   "id": "7296bde74fe6404a81d8",
+   "collegeId": "2e204ea989d8475fa90a",
+   "text": "why your intended major? (250-word limit)",
+   "wordLimit": null,
+   "required": true,
+   "category": null,
+   "requirementId": "54ac5a534e134e8695fc"
+  },
+  {
+   "id": "cf132a6c6e544f5194fd",
+   "collegeId": "ee5d43c432de44ca97b0",
+   "text": "Why do you want to attend Harvard? (optional)",
+   "wordLimit": null,
+   "required": false,
+   "category": null,
+   "requirementId": "ab30a061c89546a1ba25"
+  },
+  {
+   "id": "cc0d37dc60c64914bc99",
+   "collegeId": "ee5d43c432de44ca97b0",
+   "text": "describe a community you belong to and your role in it.",
+   "wordLimit": null,
+   "required": false,
+   "category": null,
+   "requirementId": "cda28cddb2d64823b628"
+  }
+ ],
+ "essayMatches": [
+  {
+   "id": "3041b680730b4d2a8b4f",
+   "promptId": "b12cada9cee64d7e88e7",
+   "collegeId": "f765b234e08b49e88148",
+   "materialId": "8295e98b643b4e3d822e",
+   "matchScore": 88.0,
+   "sharedThemes": [
+    "resilience",
+    "identity"
+   ],
+   "recommendation": "adapt",
+   "reasoning": "Directly addresses personal growth and identity, a close, natural fit for MIT's open-ended framing.",
+   "computedAt": "2026-12-28T10:48:52.318183Z"
+  },
+  {
+   "id": "effb490127ae43278923",
+   "promptId": "f1fcfe1c57f141f199e0",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "materialId": "c5c1268755b2460194fa",
+   "matchScore": 82.0,
+   "sharedThemes": [
+    "community",
+    "service"
+   ],
+   "recommendation": "adapt",
+   "reasoning": "Strong thematic overlap, both center on the same community and the applicant's role in it.",
+   "computedAt": "2026-12-28T10:48:52.318183Z"
+  },
+  {
+   "id": "f65ed96b92a5435a9581",
+   "promptId": "39a3b151ff804ae7925d",
+   "collegeId": "2e204ea989d8475fa90a",
+   "materialId": "8295e98b643b4e3d822e",
+   "matchScore": 80.0,
+   "sharedThemes": [
+    "resilience",
+    "identity"
+   ],
+   "recommendation": "adapt",
+   "reasoning": "Same personal-growth narrative fits this open-ended personal essay prompt well.",
+   "computedAt": "2026-12-28T10:48:52.318183Z"
+  },
+  {
+   "id": "d62f50ee19db428b9c4a",
+   "promptId": "cc0d37dc60c64914bc99",
+   "collegeId": "ee5d43c432de44ca97b0",
+   "materialId": "c5c1268755b2460194fa",
+   "matchScore": 75.0,
+   "sharedThemes": [
+    "community",
+    "service"
+   ],
+   "recommendation": "adapt",
+   "reasoning": "Same community-and-role framing as Rice's prompt, a solid starting point, though Harvard's word limit is tighter.",
+   "computedAt": "2026-12-28T10:48:52.318183Z"
+  }
+ ],
+ "materials": [
+  {
+   "id": "8295e98b643b4e3d822e",
+   "title": "Personal Statement Draft",
+   "type": "CommonApp",
+   "topic": "Growing up between two languages and cultures",
+   "description": null,
+   "partialText": "I've spent my whole life translating, not just words, but worlds. At home, one language; at school, another. This essay is about what that in-between space taught me about identity and resilience.",
+   "completionPercentage": 90.0,
+   "wordCount": 520,
+   "themes": [
+    "resilience",
+    "identity",
+    "growth"
+   ],
+   "status": "NearlyComplete",
+   "createdAt": "2026-12-10T10:48:52.318183Z",
+   "updatedAt": "2026-12-28T10:48:52.318183Z"
+  },
+  {
+   "id": "c5c1268755b2460194fa",
+   "title": "Community Service Reflection",
+   "type": "Supplemental",
+   "topic": "Two years tutoring at the neighborhood library",
+   "description": null,
+   "partialText": "Every Saturday for two years, I've tutored elementary schoolers at our neighborhood library. It started as a volunteering requirement and became the thing I look forward to most all week.",
+   "completionPercentage": 60.0,
+   "wordCount": 310,
+   "themes": [
+    "community",
+    "service",
+    "belonging"
+   ],
+   "status": "InProgress",
+   "createdAt": "2026-12-10T10:48:52.318183Z",
+   "updatedAt": "2026-12-28T10:48:52.318183Z"
+  },
+  {
+   "id": "729c5d85bb2b48f9a02a",
+   "title": "Robotics Team, Activity Description",
+   "type": "ActivityDescription",
+   "topic": "Captaining our FIRST Robotics team through a rebuild season",
+   "description": null,
+   "partialText": "Captain, School Robotics Team (10th-12th grade). Led a full rebuild after graduating seniors took most of our technical knowledge with them; organized weekly build sessions and mentored 6 underclassmen.",
+   "completionPercentage": 100.0,
+   "wordCount": 150,
+   "themes": [
+    "leadership",
+    "STEM",
+    "teamwork"
+   ],
+   "status": "Complete",
+   "createdAt": "2026-12-10T10:48:52.318183Z",
+   "updatedAt": "2026-12-28T10:48:52.318183Z"
+  }
+ ],
+ "recommendations": [
+  {
+   "id": "34cc16721f9b44f9a7bc",
+   "recommenderName": "Ms. Chen (AP Physics)",
+   "recommenderType": "TeacherSTEM",
+   "status": "Submitted",
+   "collegeIds": [
+    "f765b234e08b49e88148",
+    "37e1415892a545b3a896"
+   ],
+   "requestedAt": "2026-11-30T10:48:52.318183Z"
+  },
+  {
+   "id": "77ab7ecf624e4972a506",
+   "recommenderName": "Mr. Alvarez (AP Literature)",
+   "recommenderType": "TeacherHumanities",
+   "status": "Requested",
+   "collegeIds": [
+    "893cc68c14c64d5fb570"
+   ],
+   "requestedAt": "2026-12-20T10:48:52.318183Z"
+  },
+  {
+   "id": "3e525971dd3a4235afb2",
+   "recommenderName": "School Counselor",
+   "recommenderType": "Counselor",
+   "status": "NotRequested",
+   "collegeIds": [
+    "2afe7f18d4ee4d4b9bdb"
+   ],
+   "requestedAt": null
+  }
+ ],
+ "conflicts": [
+  {
+   "id": "7c15086a623a4022a77c",
+   "type": "recommendation",
+   "collegeIds": [
+    "893cc68c14c64d5fb570",
+    "37e1415892a545b3a896",
+    "ee5d43c432de44ca97b0"
+   ],
+   "description": "Princeton, Stanford, and Harvard each still need a second teacher recommendation, and their preferences differ slightly. No second recommender is identified for any of the three yet.",
+   "recommendation": "Ask a humanities or social-science teacher who knows you well for your second letter. Paired with Ms. Chen's STEM letter, that single choice satisfies all three schools' requirements.",
+   "severity": "high",
+   "relatedRequirementIds": [
+    "d406e227ed404ea08159",
+    "659ab6f871b84f82b0ef",
+    "5dcba2ee15bf491d962b"
+   ],
+   "status": "open"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "87b4531d593e451b893a",
+   "title": "MIT Personal Statement",
+   "description": "Share your personal story in your voice.",
+   "collegeId": "f765b234e08b49e88148",
+   "category": "essay",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": true,
+   "status": "InProgress",
+   "priorityScore": 44.3,
+   "priorityExplanation": "deadline is 74 day(s) away; estimated 180 minutes of work; required; status: InProgress",
+   "dependencies": [],
+   "sourceRequirementId": "20c4b5227068476198da",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "809a6b1f17ee42988eeb",
+   "title": "MIT Exploration Essay",
+   "description": "Explain what draws you to MIT.",
+   "collegeId": "f765b234e08b49e88148",
+   "category": "essay",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": true,
+   "status": "InProgress",
+   "priorityScore": 44.3,
+   "priorityExplanation": "deadline is 74 day(s) away; estimated 180 minutes of work; required; status: InProgress",
+   "dependencies": [],
+   "sourceRequirementId": "787b83d4d7ec4098a686",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "0e31ae9f224e483c9c13",
+   "title": "MIT Background Essay",
+   "description": "Describe the world and community you're from.",
+   "collegeId": "f765b234e08b49e88148",
+   "category": "essay",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": true,
+   "status": "NotStarted",
+   "priorityScore": 49.3,
+   "priorityExplanation": "deadline is 74 day(s) away; estimated 180 minutes of work; required; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "133c900deeba4dd1bed2",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "14691a3e050a45e29435",
+   "title": "MIT Recommendation Letters",
+   "description": "Ask a STEM and a humanities teacher.",
+   "collegeId": "f765b234e08b49e88148",
+   "category": "recommendation",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 20,
+   "required": true,
+   "status": "InProgress",
+   "priorityScore": 43.3,
+   "priorityExplanation": "deadline is 74 day(s) away; recommenders typically need ~21 days lead time, so treat this as more urgent than the raw date suggests; estimated 20 minutes of work; required; status: InProgress",
+   "dependencies": [],
+   "sourceRequirementId": "d201f7ee0f9a4356b44a",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "f907d526aa1c48fe960b",
+   "title": "MIT Testing Policy",
+   "description": "Confirm SAT or ACT scores are required.",
+   "collegeId": "f765b234e08b49e88148",
+   "category": "testing",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 30,
+   "required": false,
+   "status": "NotStarted",
+   "priorityScore": 32.8,
+   "priorityExplanation": "deadline is 74 day(s) away; estimated 30 minutes of work; optional; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "2e4e7626370145a3a23c",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "71827e9da4974a5c9ff0",
+   "title": "MIT Arts Portfolio",
+   "description": "Submit an optional portfolio for arts applicants.",
+   "collegeId": "f765b234e08b49e88148",
+   "category": "portfolio",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 240,
+   "required": false,
+   "status": "NotStarted",
+   "priorityScore": 43.3,
+   "priorityExplanation": "deadline is 74 day(s) away; estimated 240 minutes of work; optional; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "60deb20d0bec47009dd9",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "eefd730cf6384a188165",
+   "title": "Princeton Community Essay",
+   "description": "Describe your community in Princeton's voice prompt.",
+   "collegeId": "893cc68c14c64d5fb570",
+   "category": "essay",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": true,
+   "status": "NotStarted",
+   "priorityScore": 49.3,
+   "priorityExplanation": "deadline is 74 day(s) away; estimated 180 minutes of work; required; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "b083ac2fa31f4e73bb04",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "3fdb71fdaefc4ec9b7e7",
+   "title": "Princeton Activity Essay",
+   "description": "Describe one extracurricular activity in detail.",
+   "collegeId": "893cc68c14c64d5fb570",
+   "category": "essay",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": true,
+   "status": "NotStarted",
+   "priorityScore": 49.3,
+   "priorityExplanation": "deadline is 74 day(s) away; estimated 180 minutes of work; required; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "e05de67bd8cf4afd80b7",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "2ba128c8165a41d5ade8",
+   "title": "Princeton Recommendation Letters",
+   "description": "Get one STEM and one humanities recommendation.",
+   "collegeId": "893cc68c14c64d5fb570",
+   "category": "recommendation",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 20,
+   "required": true,
+   "status": "NotStarted",
+   "priorityScore": 48.3,
+   "priorityExplanation": "deadline is 74 day(s) away; recommenders typically need ~21 days lead time, so treat this as more urgent than the raw date suggests; estimated 20 minutes of work; required; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "d406e227ed404ea08159",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "542ec387d76441d7b4fd",
+   "title": "Princeton Financial Aid",
+   "description": "Submit the CSS Profile with your application.",
+   "collegeId": "893cc68c14c64d5fb570",
+   "category": "financial_aid",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 45,
+   "required": true,
+   "status": "NotStarted",
+   "priorityScore": 42.6,
+   "priorityExplanation": "deadline is 74 day(s) away; estimated 45 minutes of work; required; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "ac74e204f9254ae99806",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "9fc4ada108af4141ac9a",
+   "title": "Stanford Values Essay",
+   "description": "Explain briefly what matters most to you.",
+   "collegeId": "37e1415892a545b3a896",
+   "category": "essay",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": true,
+   "status": "NotStarted",
+   "priorityScore": 49.3,
+   "priorityExplanation": "deadline is 74 day(s) away; estimated 180 minutes of work; required; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "d789655e66864d878dc2",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "0b4a20d4910b4eb39432",
+   "title": "Stanford Roommate Letter",
+   "description": "Write a short letter to your roommate.",
+   "collegeId": "37e1415892a545b3a896",
+   "category": "essay",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": true,
+   "status": "NotStarted",
+   "priorityScore": 49.3,
+   "priorityExplanation": "deadline is 74 day(s) away; estimated 180 minutes of work; required; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "76653c9136fb4141932f",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "955f4a0e10e4490580b3",
+   "title": "Stanford Recommendation Letters",
+   "description": "Get a teacher and counselor recommendation.",
+   "collegeId": "37e1415892a545b3a896",
+   "category": "recommendation",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 20,
+   "required": true,
+   "status": "NotStarted",
+   "priorityScore": 48.3,
+   "priorityExplanation": "deadline is 74 day(s) away; recommenders typically need ~21 days lead time, so treat this as more urgent than the raw date suggests; estimated 20 minutes of work; required; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "659ab6f871b84f82b0ef",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "061ad2f89b3347ccbb41",
+   "title": "Rice Interest Essay",
+   "description": "Explain briefly why you're applying to Rice.",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "category": "essay",
+   "deadline": "2027-05-17T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": true,
+   "status": "NotStarted",
+   "priorityScore": 34.0,
+   "priorityExplanation": "deadline is 138 day(s) away; estimated 180 minutes of work; required; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "cd4e351fe1d64340ad0f",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "ee01a0d0c2784c14b58f",
+   "title": "Rice Community Essay",
+   "description": "Describe a community and your role.",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "category": "essay",
+   "deadline": "2027-05-17T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": true,
+   "status": "InProgress",
+   "priorityScore": 29.0,
+   "priorityExplanation": "deadline is 138 day(s) away; estimated 180 minutes of work; required; status: InProgress",
+   "dependencies": [],
+   "sourceRequirementId": "40a50deb362449588cad",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "b8b2f0753251486eb3e3",
+   "title": "Rice Creative Supplement",
+   "description": "Complete Rice's optional creative supplement prompt.",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "category": "essay",
+   "deadline": "2027-05-17T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": false,
+   "status": "NotStarted",
+   "priorityScore": 25.0,
+   "priorityExplanation": "deadline is 138 day(s) away; estimated 180 minutes of work; optional; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "8c7e15e6ae3b48be8b7c",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "c5753c5e52f94411a07d",
+   "title": "Rice Recommendation Letters",
+   "description": "Line up counselor and two teacher recommendations.",
+   "collegeId": "2afe7f18d4ee4d4b9bdb",
+   "category": "recommendation",
+   "deadline": "2027-05-17T10:48:52.318183Z",
+   "estimatedMinutes": 20,
+   "required": true,
+   "status": "NotStarted",
+   "priorityScore": 27.0,
+   "priorityExplanation": "deadline is 138 day(s) away; recommenders typically need ~21 days lead time, so treat this as more urgent than the raw date suggests; estimated 20 minutes of work; required; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "101ea69a91c944a3a52b",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "4f0d9930f49d4029a387",
+   "title": "UT Austin Personal Essay",
+   "description": "Write your Common App or ApplyTexas essay.",
+   "collegeId": "2e204ea989d8475fa90a",
+   "category": "essay",
+   "deadline": "2027-04-09T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": true,
+   "status": "InProgress",
+   "priorityScore": 35.7,
+   "priorityExplanation": "deadline is 100 day(s) away; estimated 180 minutes of work; required; status: InProgress",
+   "dependencies": [],
+   "sourceRequirementId": "2cdb3280c9b74c288f6b",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "4ef8988a04fd41c3912e",
+   "title": "UT Austin Short Answer",
+   "description": "Explain why you chose your intended major.",
+   "collegeId": "2e204ea989d8475fa90a",
+   "category": "essay",
+   "deadline": "2027-04-09T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": true,
+   "status": "NotStarted",
+   "priorityScore": 40.7,
+   "priorityExplanation": "deadline is 100 day(s) away; estimated 180 minutes of work; required; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "54ac5a534e134e8695fc",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "130dca4d2cdb4b32abfd",
+   "title": "Harvard Interest Essay",
+   "description": "Optional: explain your interest in Harvard.",
+   "collegeId": "ee5d43c432de44ca97b0",
+   "category": "essay",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": false,
+   "status": "NotStarted",
+   "priorityScore": 40.3,
+   "priorityExplanation": "deadline is 74 day(s) away; estimated 180 minutes of work; optional; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "ab30a061c89546a1ba25",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "6871ef57821b40c4b193",
+   "title": "Harvard Community Essay",
+   "description": "Optional: describe your community and role.",
+   "collegeId": "ee5d43c432de44ca97b0",
+   "category": "essay",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 180,
+   "required": false,
+   "status": "NotStarted",
+   "priorityScore": 40.3,
+   "priorityExplanation": "deadline is 74 day(s) away; estimated 180 minutes of work; optional; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "cda28cddb2d64823b628",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  },
+  {
+   "id": "6036b7c7ba454dc4add4",
+   "title": "Harvard Recommendation Letters",
+   "description": "Get two teacher recommendations from different areas.",
+   "collegeId": "ee5d43c432de44ca97b0",
+   "category": "recommendation",
+   "deadline": "2027-03-14T10:48:52.318183Z",
+   "estimatedMinutes": 20,
+   "required": true,
+   "status": "NotStarted",
+   "priorityScore": 48.3,
+   "priorityExplanation": "deadline is 74 day(s) away; recommenders typically need ~21 days lead time, so treat this as more urgent than the raw date suggests; estimated 20 minutes of work; required; status: NotStarted",
+   "dependencies": [],
+   "sourceRequirementId": "5dcba2ee15bf491d962b",
+   "createdBy": "agent",
+   "createdAt": "2026-12-25T10:48:52.318183Z"
+  }
+ ],
+ "agentRuns": [
+  {
+   "id": "77031a02d31841e5b437",
+   "pipelineRunId": "demo-2026-12-28",
+   "agentName": "orchestrator_agent",
+   "status": "completed",
+   "startedAt": "2026-12-28T10:48:52.318183+00:00",
+   "completedAt": "2026-12-28T10:49:17.318183+00:00",
+   "summary": "Researched 5 colleges and planned tasks.",
+   "relatedCollegeIds": [],
+   "errorMessage": null
+  },
+  {
+   "id": "02c606b202114957a34e",
+   "pipelineRunId": "demo-2026-12-28",
+   "agentName": "college_research_agent",
+   "status": "completed",
+   "startedAt": "2026-12-28T10:49:17.318183+00:00",
+   "completedAt": "2026-12-28T10:49:42.318183+00:00",
+   "summary": "Found 14 source(s) via web search.",
+   "relatedCollegeIds": [],
+   "errorMessage": null
+  },
+  {
+   "id": "27cd6858059d4349aed0",
+   "pipelineRunId": "demo-2026-12-28",
+   "agentName": "requirements_agent",
+   "status": "completed",
+   "startedAt": "2026-12-28T10:49:42.318183+00:00",
+   "completedAt": "2026-12-28T10:50:07.318183+00:00",
+   "summary": "Extracted 19 requirement(s).",
+   "relatedCollegeIds": [],
+   "errorMessage": null
+  },
+  {
+   "id": "7fa6818281744e7cb995",
+   "pipelineRunId": "demo-2026-12-28",
+   "agentName": "conflict_detection_agent",
+   "status": "completed",
+   "startedAt": "2026-12-28T10:50:07.318183+00:00",
+   "completedAt": "2026-12-28T10:50:32.318183+00:00",
+   "summary": "Detected 1 conflict(s).",
+   "relatedCollegeIds": [],
+   "errorMessage": null
+  },
+  {
+   "id": "1d0898928b1a49ed80f0",
+   "pipelineRunId": "demo-2026-12-28",
+   "agentName": "essay_matching_pipeline",
+   "status": "completed",
+   "startedAt": "2026-12-28T10:50:32.318183+00:00",
+   "completedAt": "2026-12-28T10:50:57.318183+00:00",
+   "summary": "Structured 6 essay prompt(s), found 2 reuse match(es).",
+   "relatedCollegeIds": [],
+   "errorMessage": null
+  },
+  {
+   "id": "37802831d95c45b884be",
+   "pipelineRunId": "demo-2026-12-28",
+   "agentName": "task_planning_agent",
+   "status": "completed",
+   "startedAt": "2026-12-28T10:50:57.318183+00:00",
+   "completedAt": "2026-12-28T10:51:22.318183+00:00",
+   "summary": "Planned 19 task(s).",
+   "relatedCollegeIds": [],
+   "errorMessage": null
+  },
+  {
+   "id": "fe56851f52734627b84d",
+   "pipelineRunId": "demo-2026-12-28",
+   "agentName": "priority_explanation_agent",
+   "status": "completed",
+   "startedAt": "2026-12-28T10:51:22.318183+00:00",
+   "completedAt": "2026-12-28T10:51:47.318183+00:00",
+   "summary": "Scored priority for 19 task(s).",
+   "relatedCollegeIds": [],
+   "errorMessage": null
+  },
+  {
+   "id": "a786e7ff189045f18b4a",
+   "pipelineRunId": "demo-2026-12-28",
+   "agentName": "readiness_explanation_agent",
+   "status": "completed",
+   "startedAt": "2026-12-28T10:51:47.318183+00:00",
+   "completedAt": "2026-12-28T10:52:12.318183+00:00",
+   "summary": "Scored readiness for 5 college(s).",
+   "relatedCollegeIds": [],
+   "errorMessage": null
+  },
+  {
+   "id": "93a1325566de44e1be52",
+   "pipelineRunId": "demo-2026-12-29",
+   "agentName": "orchestrator_agent",
+   "status": "completed",
+   "startedAt": "2026-12-29T10:48:52.318183+00:00",
+   "completedAt": "2026-12-29T10:49:12.318183+00:00",
+   "summary": "Researched 1 college and planned tasks.",
+   "relatedCollegeIds": [],
+   "errorMessage": null
+  },
+  {
+   "id": "77519b11f7164c21b2f3",
+   "pipelineRunId": "demo-2026-12-29",
+   "agentName": "college_research_agent",
+   "status": "completed",
+   "startedAt": "2026-12-29T10:49:12.318183+00:00",
+   "completedAt": "2026-12-29T10:49:32.318183+00:00",
+   "summary": "Found 3 source(s) via web search.",
+   "relatedCollegeIds": [],
+   "errorMessage": null
+  },
+  {
+   "id": "c32581e4775a4ba6b9d6",
+   "pipelineRunId": "demo-2026-12-29",
+   "agentName": "requirements_agent",
+   "status": "completed",
+   "startedAt": "2026-12-29T10:49:32.318183+00:00",
+   "completedAt": "2026-12-29T10:49:52.318183+00:00",
+   "summary": "Extracted 3 requirement(s).",
+   "relatedCollegeIds": [],
+   "errorMessage": null
+  },
+  {
+   "id": "116e1f63185f44d89724",
+   "pipelineRunId": "demo-2026-12-29",
+   "agentName": "task_planning_agent",
+   "status": "completed",
+   "startedAt": "2026-12-29T10:49:52.318183+00:00",
+   "completedAt": "2026-12-29T10:50:12.318183+00:00",
+   "summary": "Planned 3 task(s).",
+   "relatedCollegeIds": [],
+   "errorMessage": null
+  },
+  {
+   "id": "3c2361b91ac04e648660",
+   "pipelineRunId": "demo-2026-12-29",
+   "agentName": "readiness_explanation_agent",
+   "status": "completed",
+   "startedAt": "2026-12-29T10:50:12.318183+00:00",
+   "completedAt": "2026-12-29T10:50:32.318183+00:00",
+   "summary": "Scored readiness for 1 college(s).",
+   "relatedCollegeIds": [],
+   "errorMessage": null
+  }
+ ],
+ "testScores": {
+  "submitted": true,
+  "kind": "SAT",
+  "score": ""
+ }
+}
