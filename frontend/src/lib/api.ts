@@ -1,4 +1,37 @@
-import { v4 as uuidv4 } from "uuid";
+/**
+ * The app's data layer. Pages call these functions; everything is read from
+ * and saved to the student's own browser (lib/store.ts), and only the AI
+ * steps go to the server (lib/server.ts, lib/pipeline.ts).
+ *
+ * Functions stay async so pages don't care which ones touch the network.
+ */
+import { buildIcs, collectEvents, parseReminderDays } from "./calendar";
+import { buildDemoWorkspace } from "./demo";
+import {
+  deleteCollegeCascade,
+  listTasks,
+  recomputePriorities as rescorePriorities,
+  recomputeReadiness as rescoreReadiness,
+  STATUS_DEFAULT_COMPLETION,
+  type PrioritizedTask,
+} from "./derive";
+import { recomputeEssayMatches } from "./essayMatching";
+import { addColleges, recoverInterruptedRun, replanAll, resumeResearch } from "./pipeline";
+import { post } from "./server";
+import {
+  clone,
+  emptyWorkspace,
+  enterDemoSession,
+  getSessionId,
+  isDemoId,
+  leaveDemoSession,
+  load,
+  newId,
+  nowIso,
+  replace,
+  update,
+  type TestScores,
+} from "./store";
 import type {
   AgentRun,
   College,
@@ -13,210 +46,166 @@ import type {
   Requirement,
   ResearchSource,
   StudentMaterial,
-  Task,
 } from "./types";
 
-/**
- * userId is a client-generated UUID persisted in localStorage — there is no
- * login yet (Google OAuth is an explicit future extension, see
- * .agents-cli-spec.md § Data Sources & Auth). This is the seam OAuth
- * replaces later; every backend route keys data off this id.
- */
-const USER_ID_KEY = "collegentic.userId";
+export type { PrioritizedTask, TestScores };
+
+const read = <T>(fn: (ws: ReturnType<typeof load>) => T): Promise<T> => Promise.resolve(clone(fn(load())));
+const write = <T>(fn: (ws: ReturnType<typeof load>) => T): Promise<T> => Promise.resolve(clone(update(fn)));
+
+class NotFoundError extends Error {}
+
+let recovered = false;
+function recoverOnce(): void {
+  if (recovered) return;
+  recovered = true;
+  recoverInterruptedRun();
+}
+
+// --- session & demo ---------------------------------------------------------
 
 export function getUserId(): string {
-  let id = localStorage.getItem(USER_ID_KEY);
-  if (!id) {
-    id = uuidv4();
-    localStorage.setItem(USER_ID_KEY, id);
-  }
-  return id;
+  return getSessionId();
 }
 
-/** A "demo-" prefix on the client-generated id is the only signal Demo Mode
- * needs — no server round-trip required to know whether the current
- * session is a demo one. */
 export function isDemoSession(): boolean {
-  return getUserId().startsWith("demo-");
+  return isDemoId(getSessionId());
 }
 
-/** Starts a brand-new session under a fresh id — used both by "Try Demo
- * Mode" (prefixed, then seeded) and "Exit Demo Mode" (plain, unseeded, back
- * to a normal empty account). Never reuses an existing id: two people
- * trying Demo Mode must never see or perturb each other's session. */
-function startNewSession(prefix: string): string {
-  const id = `${prefix}${uuidv4()}`;
-  localStorage.setItem(USER_ID_KEY, id);
-  return id;
+/** Loads the fictional demo student instantly, from data bundled with the
+ * site. The student's own data is set aside and comes back on exit. */
+export async function startDemoSession(): Promise<void> {
+  enterDemoSession();
+  replace(buildDemoWorkspace());
 }
 
 export function exitDemoMode(): void {
-  startNewSession("");
+  leaveDemoSession();
 }
 
-/** Stores which user id last dismissed the "Tasks planned and readiness
- * scored." bubble (EssayProgressBar's done state) — once a student clicks
- * through to My Progress from it, it shouldn't keep reappearing on Colleges
- * and inviting a second submission. Keyed by the dismissing id itself
- * (rather than a plain boolean) so a fresh session — a new demo run, or
- * exiting demo mode — doesn't inherit a previous session's dismissal. */
+/** Wipes the current session's data from this browser. */
+export function clearMyData(): void {
+  replace(emptyWorkspace());
+}
+
 const ESSAYS_BUBBLE_DISMISSED_KEY = "collegentic.essaysBubbleDismissed";
 
 export function isEssaysBubbleDismissed(): boolean {
-  return localStorage.getItem(ESSAYS_BUBBLE_DISMISSED_KEY) === getUserId();
+  return localStorage.getItem(ESSAYS_BUBBLE_DISMISSED_KEY) === getSessionId();
 }
 
 export function dismissEssaysBubble(): void {
-  localStorage.setItem(ESSAYS_BUBBLE_DISMISSED_KEY, getUserId());
+  localStorage.setItem(ESSAYS_BUBBLE_DISMISSED_KEY, getSessionId());
 }
 
-/** Seeds a full fictional student profile under a fresh demo user id —
- * see app/demo_data.py for what gets created. */
-export async function startDemoSession(): Promise<void> {
-  startNewSession("demo-");
-  await apiFetch("/api/demo/seed", { method: "POST" });
-}
-
-class ApiError extends Error {
-  constructor(
-    message: string,
-    public status: number
-  ) {
-    super(message);
-  }
-}
-
-async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(path, {
-    ...init,
-    headers: {
-      "X-User-Id": getUserId(),
-      ...(init?.body ? { "Content-Type": "application/json" } : {}),
-      ...init?.headers,
-    },
-  });
-  if (!res.ok) {
-    const detail = await res.json().catch(() => null);
-    throw new ApiError(detail?.detail ?? res.statusText, res.status);
-  }
-  return res.json();
-}
-
-/** Downloads every upcoming deadline as an .ics calendar file. Uses fetch
- * + a blob link instead of a plain <a href>, because the backend needs the
- * X-User-Id header and a normal link can't send one. */
-export async function downloadCalendar(reminders: string, includeTasks = true): Promise<void> {
-  const params = new URLSearchParams({ reminders, include_tasks: String(includeTasks) });
-  const res = await fetch(`/api/calendar.ics?${params}`, {
-    headers: { "X-User-Id": getUserId() },
-  });
-  if (!res.ok) throw new ApiError(res.statusText, res.status);
-  const url = URL.createObjectURL(await res.blob());
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "collegentic-deadlines.ics";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-}
+// --- colleges ---------------------------------------------------------------
 
 export function getColleges(): Promise<College[]> {
-  return apiFetch("/api/colleges");
+  recoverOnce();
+  return read((ws) => ws.colleges);
 }
 
-export function getCollege(collegeId: string): Promise<College> {
-  return apiFetch(`/api/colleges/${collegeId}`);
+export async function getCollege(collegeId: string): Promise<College> {
+  const college = load().colleges.find((c) => c.id === collegeId);
+  if (!college) throw new NotFoundError("College not found");
+  return clone(college);
 }
 
-/** Null when no research run has ever started for this account. */
 export function getPipelineProgress(): Promise<PipelineProgress | null> {
-  return apiFetch("/api/pipeline-progress");
+  recoverOnce();
+  return read((ws) => ws.pipelineProgress);
 }
 
-/** Drops a college and everything derived from researching it (requirements,
- * essay prompts, research sources, tasks, essay matches, conflicts, and its
- * id out of any recommendation) — see app/api.py's delete_college. */
 export function deleteCollege(collegeId: string): Promise<{ id: string }> {
-  return apiFetch(`/api/colleges/${collegeId}`, { method: "DELETE" });
-}
-
-export function getRequirements(collegeIds?: string[]): Promise<Requirement[]> {
-  const query = collegeIds?.length ? `?college_ids=${collegeIds.join(",")}` : "";
-  return apiFetch(`/api/requirements${query}`);
-}
-
-/** Same shape as Task, plus the college-deadline fallback app/api.py's
- * `_effective_deadline` resolves — Task.deadline itself stays null for most
- * tasks (see recompute_priorities' docstring), so this is what lets a
- * caller show a real date instead of "-". Every task route returns this
- * shape now, not just recomputePriorities. */
-export interface PrioritizedTask extends Task {
-  effectiveDeadline: string | null;
-}
-
-export function getTasks(collegeId?: string): Promise<PrioritizedTask[]> {
-  const query = collegeId ? `?college_id=${collegeId}` : "";
-  return apiFetch(`/api/tasks${query}`);
-}
-
-/** Refreshes priority scores only (no LLM call) — see app/api.py's
- * recompute_priorities for why this exists alongside the full agent
- * pipeline. Pass `limit` to only persist/return the top N by score (e.g.
- * Today's Priorities, which only ever shows 5) — much cheaper than scoring
- * and writing every open task just to display a handful. */
-export function recomputePriorities(limit?: number): Promise<PrioritizedTask[]> {
-  const query = limit !== undefined ? `?limit=${limit}` : "";
-  return apiFetch(`/api/priorities/recompute${query}`, { method: "POST" });
-}
-
-/** Re-runs task planning for every already-tracked college and returns the
- * full refreshed task list — see app/api.py's replan_tasks for why this is
- * the only way to get an already-researched college's tasks re-titled
- * (orchestrator chat skips colleges it thinks are already done). Costs a
- * real LLM call per college, unlike recomputePriorities, so this is a
- * manual "Refresh titles" action, not something to call on every page
- * load. */
-export function replanTasks(): Promise<PrioritizedTask[]> {
-  return apiFetch("/api/tasks/replan", { method: "POST" });
-}
-
-/** Refreshes readiness scores only (no LLM call) — see app/api.py's
- * recompute_readiness. Call after updateRequirementProgress so the
- * Readiness page reflects a manual update immediately. */
-export function recomputeReadiness(): Promise<College[]> {
-  return apiFetch("/api/readiness/recompute", { method: "POST" });
-}
-
-/** My Progress' Test Scores section — a single account-wide answer, not
- * per college (see app/tools/scoring.py's compute_readiness_score). `kind`/
- * `score` round-trip through Firestore alongside `submitted` now (found
- * live: they used to be pure local React state, lost on every refresh). */
-export interface TestScores {
-  submitted: boolean;
-  kind: "SAT" | "ACT";
-  score: string;
-}
-
-export function getTestScores(): Promise<TestScores> {
-  return apiFetch("/api/test-scores");
-}
-
-/** Always sends the full current kind/score alongside `submitted` — even
- * the Submitted/Not Submitted toggle round-trips whatever's already on
- * screen, since the backend has no notion of a partial update here. */
-export function updateTestScores(scores: TestScores): Promise<TestScores> {
-  return apiFetch("/api/test-scores", {
-    method: "PUT",
-    body: JSON.stringify(scores),
+  return write((ws) => {
+    deleteCollegeCascade(ws, collegeId);
+    rescoreReadiness(ws);
+    return { id: collegeId };
   });
 }
 
-/** My Progress' recommenders table — one recommender can cover several
- * colleges (or every one, via RECOMMENDATION_ALL_COLLEGES), so this is
- * account-wide, not scoped to a single college like Requirements. */
+/** Logos now come straight from research, so there's nothing to refresh;
+ * kept so callers don't change. */
+export function refreshCollegeLogos(): Promise<College[]> {
+  return getColleges();
+}
+
+/** "Research and add": runs the full research pipeline (see pipeline.ts).
+ * Resolves when every step has finished; progress is saved as it goes. */
+export function sendOrchestratorMessage(message: string): Promise<{ reply: string }> {
+  return addColleges(message);
+}
+
+export { resumeResearch };
+
+// --- requirements & sources -----------------------------------------------
+
+export function getRequirements(collegeIds?: string[]): Promise<Requirement[]> {
+  return read((ws) =>
+    collegeIds?.length ? ws.requirements.filter((r) => collegeIds.includes(r.collegeId)) : ws.requirements
+  );
+}
+
+export function updateRequirementProgress(
+  collegeId: string,
+  requirementId: string,
+  status: Requirement["status"],
+  completionPercentage?: number,
+  studentNotes?: string | null
+): Promise<void> {
+  return write((ws) => {
+    const req = ws.requirements.find((r) => r.id === requirementId && r.collegeId === collegeId);
+    if (!req) return;
+    req.status = status;
+    req.completionPercentage = completionPercentage ?? STATUS_DEFAULT_COMPLETION[status];
+    if (studentNotes !== undefined) req.studentNotes = studentNotes;
+  });
+}
+
+export function getResearchSources(sourceIds: string[]): Promise<ResearchSource[]> {
+  if (sourceIds.length === 0) return Promise.resolve([]);
+  return read((ws) => ws.researchSources.filter((s) => sourceIds.includes(s.id)));
+}
+
+// --- tasks, priorities, readiness ------------------------------------------
+
+export function getTasks(collegeId?: string): Promise<PrioritizedTask[]> {
+  return read((ws) => listTasks(ws, collegeId));
+}
+
+/** Rescores tasks (rules only, instant). `limit` returns just the top N. */
+export function recomputePriorities(limit?: number): Promise<PrioritizedTask[]> {
+  return write((ws) => rescorePriorities(ws, limit));
+}
+
+/** Re-plans every college's tasks with Claude (refreshes titles). */
+export async function replanTasks(): Promise<PrioritizedTask[]> {
+  await replanAll();
+  return read((ws) => listTasks(ws));
+}
+
+export function recomputeReadiness(): Promise<College[]> {
+  return write((ws) => {
+    rescoreReadiness(ws);
+    return ws.colleges;
+  });
+}
+
+// --- test scores & recommenders --------------------------------------------
+
+export function getTestScores(): Promise<TestScores> {
+  return read((ws) => ws.testScores);
+}
+
+export function updateTestScores(scores: TestScores): Promise<TestScores> {
+  return write((ws) => {
+    ws.testScores = { ...scores };
+    return ws.testScores;
+  });
+}
+
 export function getRecommendations(): Promise<Recommendation[]> {
-  return apiFetch("/api/recommendations");
+  return read((ws) => ws.recommendations);
 }
 
 interface RecommendationInput {
@@ -227,76 +216,56 @@ interface RecommendationInput {
 }
 
 export function createRecommendation(input: RecommendationInput): Promise<{ id: string }> {
-  return apiFetch("/api/recommendations", {
-    method: "POST",
-    body: JSON.stringify(input),
+  return write((ws) => {
+    const id = newId();
+    ws.recommendations.push({
+      id,
+      ...input,
+      requestedAt: input.status !== "NotRequested" ? nowIso() : null,
+    });
+    return { id };
   });
 }
 
-export function updateRecommendation(
-  id: string,
-  input: RecommendationInput
-): Promise<{ id: string }> {
-  return apiFetch(`/api/recommendations/${id}`, {
-    method: "PATCH",
-    body: JSON.stringify(input),
+export function updateRecommendation(id: string, input: RecommendationInput): Promise<{ id: string }> {
+  return write((ws) => {
+    const rec = ws.recommendations.find((r) => r.id === id);
+    if (rec) {
+      const requestedAt =
+        rec.requestedAt ?? (input.status !== "NotRequested" ? nowIso() : null);
+      Object.assign(rec, input, { requestedAt });
+    }
+    return { id };
   });
 }
 
 export function deleteRecommendation(id: string): Promise<{ id: string }> {
-  return apiFetch(`/api/recommendations/${id}`, { method: "DELETE" });
-}
-
-/** Re-runs just the deterministic logo lookup for every already-tracked
- * college (no LLM call, no re-research) — see app/api.py's
- * refresh_college_logos. Lets a college researched under an earlier
- * version of the logo picker pick up a later fix without a full
- * re-research pass. */
-export function refreshCollegeLogos(): Promise<College[]> {
-  return apiFetch("/api/colleges/refresh-logos", { method: "POST" });
-}
-
-/** The one place a student directly asserts their own progress on a
- * requirement — see app/api.py's update_requirement_progress. Omitting
- * completionPercentage lets the backend derive it from `status`. */
-export function updateRequirementProgress(
-  collegeId: string,
-  requirementId: string,
-  status: Requirement["status"],
-  completionPercentage?: number,
-  studentNotes?: string | null
-): Promise<void> {
-  return apiFetch(`/api/colleges/${collegeId}/requirements/${requirementId}`, {
-    method: "PATCH",
-    body: JSON.stringify({
-      status,
-      ...(completionPercentage !== undefined
-        ? { completionPercentage }
-        : {}),
-      ...(studentNotes !== undefined ? { studentNotes } : {}),
-    }),
+  return write((ws) => {
+    ws.recommendations = ws.recommendations.filter((r) => r.id !== id);
+    return { id };
   });
 }
 
-export function getResearchSources(sourceIds: string[]): Promise<ResearchSource[]> {
-  if (sourceIds.length === 0) return Promise.resolve([]);
-  return apiFetch(`/api/research-sources?ids=${sourceIds.join(",")}`);
-}
+// --- conflicts --------------------------------------------------------------
 
 export function getConflicts(): Promise<Conflict[]> {
-  return apiFetch("/api/conflicts");
+  return read((ws) => ws.conflicts);
 }
 
-export function acknowledgeConflict(conflictId: string): Promise<void> {
-  return apiFetch(`/api/conflicts/${conflictId}/acknowledge`, { method: "POST" });
+function setConflictStatus(conflictId: string, status: Conflict["status"]): Promise<void> {
+  return write((ws) => {
+    const conflict = ws.conflicts.find((c) => c.id === conflictId);
+    if (conflict) conflict.status = status;
+  });
 }
 
-export function resolveConflict(conflictId: string): Promise<void> {
-  return apiFetch(`/api/conflicts/${conflictId}/resolve`, { method: "POST" });
-}
+export const acknowledgeConflict = (id: string) => setConflictStatus(id, "acknowledged");
+export const resolveConflict = (id: string) => setConflictStatus(id, "resolved");
+
+// --- essays -----------------------------------------------------------------
 
 export function getMaterials(): Promise<StudentMaterial[]> {
-  return apiFetch("/api/materials");
+  return read((ws) => ws.materials);
 }
 
 export interface CreateMaterialInput {
@@ -308,59 +277,95 @@ export interface CreateMaterialInput {
   wordCount?: number;
 }
 
-/** The one place a StudentMaterial comes into existence — see app/api.py's
- * create_material. Collegentic never writes or edits essay text itself. */
-export function createMaterial(input: CreateMaterialInput): Promise<StudentMaterial> {
-  return apiFetch("/api/materials", { method: "POST", body: JSON.stringify(input) });
+function materialFields(input: CreateMaterialInput) {
+  return {
+    title: input.title,
+    type: input.type,
+    topic: input.topic ?? null,
+    description: input.description ?? null,
+    partialText: input.partialText ?? null,
+    wordCount: input.wordCount ?? null,
+  };
 }
 
-/** The student editing their own existing material (Essays' "Your
- * Materials" edit icon) — see app/api.py's update_material. Same "student
- * only, never an agent" constraint as createMaterial. */
-export function updateMaterial(
-  materialId: string,
-  input: CreateMaterialInput
-): Promise<StudentMaterial> {
-  return apiFetch(`/api/materials/${materialId}`, {
-    method: "PUT",
-    body: JSON.stringify(input),
+/** The student's own essays and notes. Collegentic never writes or edits
+ * essay text itself. */
+export function createMaterial(input: CreateMaterialInput): Promise<StudentMaterial> {
+  return write((ws) => {
+    const material: StudentMaterial = {
+      id: newId(),
+      ...materialFields(input),
+      completionPercentage: 0,
+      themes: [],
+      status: "NotStarted",
+      createdAt: nowIso(),
+      updatedAt: nowIso(),
+    };
+    ws.materials.push(material);
+    recomputeEssayMatches(ws);
+    return material;
   });
 }
 
-/** Removes a material the student no longer wants tracked — see
- * app/api.py's delete_material. Any essay match that had picked this
- * material as its best fit gets re-matched (or dropped) server-side, so a
- * refetch of essay matches after this call reflects the removal too. */
+export async function updateMaterial(materialId: string, input: CreateMaterialInput): Promise<StudentMaterial> {
+  const updated = update((ws) => {
+    const material = ws.materials.find((m) => m.id === materialId);
+    if (!material) return null;
+    Object.assign(material, materialFields(input), { updatedAt: nowIso() });
+    recomputeEssayMatches(ws);
+    return material;
+  });
+  if (!updated) throw new NotFoundError("Material not found");
+  return clone(updated);
+}
+
 export function deleteMaterial(materialId: string): Promise<{ id: string }> {
-  return apiFetch(`/api/materials/${materialId}`, { method: "DELETE" });
+  return write((ws) => {
+    ws.materials = ws.materials.filter((m) => m.id !== materialId);
+    recomputeEssayMatches(ws);
+    return { id: materialId };
+  });
 }
 
 export function getEssayPrompts(collegeIds?: string[]): Promise<EssayPrompt[]> {
-  const query = collegeIds?.length ? `?college_ids=${collegeIds.join(",")}` : "";
-  return apiFetch(`/api/essay-prompts${query}`);
+  return read((ws) =>
+    collegeIds?.length ? ws.essayPrompts.filter((p) => collegeIds.includes(p.collegeId)) : ws.essayPrompts
+  );
 }
 
+/** Recomputed on every read: it's instant, and always matches the
+ * student's current essays and colleges. */
 export function getEssayMatches(): Promise<EssayMatch[]> {
-  return apiFetch("/api/essay-matches");
-}
-
-/** Essay Editor's "Check grammar" — grammar/spelling/punctuation only, on
- * whatever text is currently in the editor (may be unsaved). See
- * app/api.py's grammar_check / app/tools/grammar_check.py. */
-export function checkGrammar(text: string): Promise<GrammarIssue[]> {
-  return apiFetch<{ issues: GrammarIssue[] }>("/api/grammar-check", {
-    method: "POST",
-    body: JSON.stringify({ text }),
-  }).then((res) => res.issues);
-}
-
-export function sendOrchestratorMessage(message: string): Promise<{ reply: string }> {
-  return apiFetch("/api/orchestrator/messages", {
-    method: "POST",
-    body: JSON.stringify({ message }),
+  return write((ws) => {
+    recomputeEssayMatches(ws);
+    return ws.essayMatches;
   });
 }
 
+/** Essay Editor's "Check grammar" (Claude, on the server). Works on unsaved
+ * text too. */
+export async function checkGrammar(text: string): Promise<GrammarIssue[]> {
+  const res = await post<{ issues: GrammarIssue[] }>("/api/grammar", { text });
+  return res.issues;
+}
+
+// --- calendar & activity ---------------------------------------------------
+
+/** Downloads every upcoming deadline as an .ics file, built in the browser. */
+export async function downloadCalendar(reminders: string, includeTasks = true): Promise<void> {
+  const ws = load();
+  const ics = buildIcs(collectEvents(ws.colleges, ws.tasks, { includeTasks }), parseReminderDays(reminders));
+  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "collegentic-deadlines.ics";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
 export function getAgentRuns(): Promise<AgentRun[]> {
-  return apiFetch("/api/agent-runs");
+  recoverOnce();
+  return read((ws) => [...ws.agentRuns].sort((a, b) => a.startedAt.localeCompare(b.startedAt)));
 }

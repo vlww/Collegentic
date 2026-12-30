@@ -59,8 +59,8 @@ function buildSegments(text: string, issues: GrammarIssue[]): TextSegment[] {
 
 /**
  * A minimal, focused grammar checker for one essay at a time — select a
- * material, run a quick grammar-only pass (Gemma finds the mistakes,
- * Gemini validates/structures them — see agent/app/tools/grammar_check.py),
+ * material, run a quick grammar-only pass (Claude, see
+ * server/app/grammar.py),
  * then hover a flagged span for the fix and click to accept it. Grammar/
  * spelling/punctuation only, never tone or content feedback — this doesn't
  * "coach" the essay, matching .agents-cli-spec.md's essay-content-reasoning

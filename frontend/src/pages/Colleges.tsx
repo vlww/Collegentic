@@ -17,18 +17,15 @@ import {
   getRequirements,
   getTasks,
   refreshCollegeLogos,
-  sendOrchestratorMessage,
+  resumeResearch,
 } from "@/lib/api";
 import { latestPipelineStatus } from "@/lib/agentRuns";
 import type { College, PipelineProgress, Requirement } from "@/lib/types";
 
-// The backend paces its Firestore writes per-college and per-field (color,
-// then logo, then each deadline individually — see requirements_agent.py's
-// staged persistence) specifically so a student watching this table sees
-// each value land one at a time. Polls fast enough to catch that without
-// flattening several fields' worth of individually-timed writes into one
-// visible jump per tick — also just genuinely snappier for a judge
-// watching a live demo.
+// The research pipeline (lib/pipeline.ts) saves each college's logo, then
+// deadlines, then requirements a beat apart, so a student watching this
+// table sees them land one at a time. Polling the local store is free, so
+// it can be fast.
 const POLL_INTERVAL_MS = 700;
 
 export function Colleges() {
@@ -54,8 +51,7 @@ export function Colleges() {
   // justSubmitted nav state — a submission kicked off from THAT page has no
   // local AddCollegeForm instance here to flip this on via onLoadingChange,
   // and `progress` reads null for a few seconds after landing for a
-  // brand-new user (the pipeline's own first Firestore write hasn't
-  // happened yet), which would otherwise leave pollingActive false and this
+  // brand-new user (the pipeline's first save hasn't happened yet), which would otherwise leave pollingActive false and this
   // page frozen on an empty table until a manual refresh. Cleared
   // automatically below the moment real data confirms the run has actually
   // finished, rather than staying stuck on forever.
@@ -165,20 +161,13 @@ export function Colleges() {
   }
 
   async function handleResume() {
-    const incomplete = (colleges ?? []).filter(
-      (c) => (requirementsByCollege[c.id]?.length ?? 0) === 0
-    );
     setResuming(true);
+    setSubmitting(true); // keeps the table polling while research runs
     setResumeError(null);
     try {
-      const names = incomplete.map((c) => c.name);
-      await sendOrchestratorMessage(
-        names.length > 0
-          ? `Resume research. A previous attempt was interrupted by an error. ` +
-              `Please finish researching these colleges I'm already tracking: ${names.join(", ")}.`
-          : `Resume research. A previous attempt was interrupted by an error before it finished ` +
-              `planning tasks and scoring readiness for my tracked colleges. Please pick up where it left off.`
-      );
+      const done = resumeResearch();
+      load();
+      await done;
       load();
       checkPipelineStatus();
     } catch (err) {
@@ -192,11 +181,6 @@ export function Colleges() {
     }
   }
 
-  // Runs after every "Research and add" submission — re-fetches logos with
-  // whatever the current picker logic is (cheap, no LLM call) for every
-  // tracked college, not just the ones just researched, so there's no
-  // separate manual "refresh logos" action for picking up a later fix.
-  // Best-effort: a failure here shouldn't hide the research result itself.
   async function handleResearchDone() {
     try {
       await refreshCollegeLogos();
@@ -265,7 +249,7 @@ export function Colleges() {
       {error && (
         <Card className="border-destructive/40">
           <CardContent className="text-sm text-destructive">
-            Couldn't reach Collegentic's backend. Is it running?
+            Couldn't load your colleges. Try refreshing the page.
           </CardContent>
         </Card>
       )}

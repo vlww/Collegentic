@@ -108,7 +108,7 @@ export function Essays() {
 
   // Same reasoning as handleDeleteMaterial above: a saved essay's text can
   // change which category it falls into (update_material already
-  // recomputes server-side — see app/api.py), so refetch matches alongside
+  // recomputes them, see lib/api.ts), so refetch matches alongside
   // updating the one changed material locally rather than a full `load()`.
   function handleEssaySaved(updated: StudentMaterial) {
     setMaterials((prev) =>

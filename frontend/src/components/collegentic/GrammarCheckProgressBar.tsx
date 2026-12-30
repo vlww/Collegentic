@@ -8,9 +8,8 @@ import { useEffect, useState } from "react";
 const _CAP_PERCENT = 92;
 
 /**
- * Shown while the Essay Editor's grammar check (a real two-model backend
- * round trip, Gemma then Gemini, see agent/app/tools/grammar_check.py) is
- * in flight. No real fraction to report (one request, not an "N of M"
+ * Shown while the Essay Editor's grammar check (a Claude call on the
+ * server, see server/app/grammar.py) is in flight. No real fraction to report (one request, not an "N of M"
  * batch), so this fakes a climb client-side. Found live: the real check now
  * routinely takes 15-20+ seconds (two sequential LLM calls, not one quick
  * one), and even the once-slowed tick rate still reached the 92% cap well

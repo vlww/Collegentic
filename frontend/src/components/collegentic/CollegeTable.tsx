@@ -45,7 +45,7 @@ function LoadingCell() {
 /**
  * Trash icon -> a confirm dialog, rather than a single click or an inline
  * row affordance — a whole college's tracked requirements/tasks/essay
- * matches disappear with it (see ft.delete_college), so an accidental click
+ * matches disappear with it (see deleteCollegeCascade in lib/derive.ts), so an accidental click
  * needs a deliberate second action, in its own modal, to actually lose that
  * data. Kept as its own popup (not inline in the row) so the row's own
  * layout doesn't have to make room for a confirm/cancel state.
@@ -184,7 +184,7 @@ function DeadlineCell({ iso, active }: { iso: string | null; active: boolean }) 
   const crunch = days >= 0 && days <= 14;
   return (
     // Keyed by the date itself: a deadline landing live (research writes
-    // them one field at a time — see requirements_agent.py's
+    // them one field at a time — see lib/pipeline.ts's
     // branding_and_deadlines_agent) pops in on its own beat instead of
     // silently replacing the "-".
     <span
@@ -220,7 +220,7 @@ const _fakeRequirementsProgress = new Map<string, { count: number; cap: number }
 /**
  * Shown in the Requirements cell once deadlines are done and
  * research_stage moves to "requirements" — the last, and by far the
- * slowest, part of a college's research (requirements_agent.py's one big
+ * slowest, part of a college's research (the research step's one big
  * structured-extraction LLM call). Unlike color/logo/deadlines, the
  * backend genuinely has no incremental signal to report here: every
  * requirement becomes known at the same instant, in one response, so
@@ -486,7 +486,7 @@ export function CollegeTable({
                       className="relative animate-in fade-in zoom-in-75 duration-500"
                     >
                       <CollegeAvatar college={college} />
-                      {!college.logoUrl && college.researchStage === "logo" && (
+                      {!college.logoUrl && college.researching && (
                         <Loader2
                           className="absolute -right-1 -bottom-1 h-3.5 w-3.5 animate-spin rounded-full bg-background text-muted-foreground"
                           aria-label="Searching for logo…"
@@ -502,31 +502,31 @@ export function CollegeTable({
                 <td className={BODY_CELL}>
                   <DeadlineCell
                     iso={college.deadlines.ea}
-                    active={college.researchStage === "ea"}
+                    active={college.researching}
                   />
                 </td>
                 <td className={BODY_CELL}>
                   <DeadlineCell
                     iso={college.deadlines.ed}
-                    active={college.researchStage === "ed"}
+                    active={college.researching}
                   />
                 </td>
                 <td className={BODY_CELL}>
                   <DeadlineCell
                     iso={college.deadlines.rd}
-                    active={college.researchStage === "rd"}
+                    active={college.researching}
                   />
                 </td>
                 <td className={BODY_CELL}>
                   <DeadlineCell
                     iso={college.deadlines.financialAid}
-                    active={college.researchStage === "financialAid"}
+                    active={college.researching}
                   />
                 </td>
                 <td className={BODY_CELL}>
                   {requirements.length > 0 ? (
                     // Keyed by count: the moment the real, final list
-                    // lands (one flat write — see requirements_agent.py),
+                    // lands (one save, see lib/pipeline.ts),
                     // this pops in and permanently replaces whatever was
                     // showing before (the fake progress cell below, or the
                     // plain "Researching…" spinner during logo/deadlines).

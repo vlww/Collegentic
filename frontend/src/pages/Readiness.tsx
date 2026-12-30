@@ -6,7 +6,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { getTasks, recomputeReadiness } from "@/lib/api";
 import type { College } from "@/lib/types";
 
-// Deterministic and cheap (app/api.py's recompute_readiness — no LLM call),
+// Deterministic and cheap (lib/scoring.ts, no AI call),
 // so it's fine to keep this fresh on a plain interval rather than needing a
 // manual "Refresh" button: a requirement's status can change from another
 // tab/page while this one sits open, and there's no in-flight pipeline

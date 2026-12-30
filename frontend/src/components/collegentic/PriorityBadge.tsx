@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/utils";
 
 /**
- * score is 0-100 from app/tools/scoring.py's compute_priority_score —
+ * score is 0-100 from lib/scoring.ts's computePriorityScore —
  * thresholds here are purely a display convenience, not part of the
  * formula. Calibrated against the formula's actual achievable range: with
  * weights deadline=0.40/workload=0.20/importance=0.15/dependency=0.15/

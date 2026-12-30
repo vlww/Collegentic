@@ -15,16 +15,13 @@ const TOP_N = 5;
  * deadline only, no score/explanation — this is a glance, not a report;
  * Tasks (the full page) is where the reasoning behind the ranking lives.
  * `task.title` is rendered as-is: both task sources (task_planning_agent.py
- * and demo_data.py) generate a short "College + what it is" label directly
+ * and the demo profile) generate a short "College + what it is" label directly
  * — a client-side word cut would either leave it untouched (already short)
  * or mangle it into a sentence fragment, so there's nothing useful for the
  * frontend to trim.
  *
- * Only asks the backend to score/persist the top `TOP_N` tasks (recompute
- * used to touch every open task with a sequential Firestore write each,
- * which is what made switching onto the Dashboard take several seconds —
- * see app/api.py's recompute_priorities) so this loads fast enough not to
- * need its own loading state.
+ * Only asks for the top `TOP_N` tasks; scoring runs in the browser, so this
+ * loads instantly and needs no loading state.
  */
 export function TodaysPriorities() {
   const [tasks, setTasks] = useState<PrioritizedTask[] | null>(null);

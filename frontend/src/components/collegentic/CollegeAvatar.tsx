@@ -26,8 +26,8 @@ export function schoolAccentStyle(college: Branded): CSSProperties {
   return { "--school-accent": collegeAccentColor(college) } as CSSProperties;
 }
 
-/** logobrands.com's source images (see requirements_agent.py's
- * _fetch_college_logo) are square canvases with a lot of transparent
+/** logobrands.com's source images (used by earlier research, still in the
+ * demo profile) are square canvases with a lot of transparent
  * padding around the mark itself, so at the same object-contain sizing
  * they read visibly smaller than a tightly-cropped Wikipedia seal —
  * zoom just these in so both sources fill the chip similarly. */

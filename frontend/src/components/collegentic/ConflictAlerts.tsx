@@ -30,7 +30,7 @@ const TYPE_LABEL: Record<Conflict["type"], string> = {
  * from the Dashboard instead of reporting "no conflicts."
  *
  * Sorted high-severity-first so the one always-visible conflict is the most
- * important one, not whatever order Firestore happened to return. Only the
+ * important one, not whatever order they were stored in. Only the
  * first renders directly; any rest sit behind a `<details>` disclosure (same
  * pattern as SourcesDisclosure) so this panel can't grow taller than
  * TodaysPriorities next to it on the Dashboard — nothing is dropped, just

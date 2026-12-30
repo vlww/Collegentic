@@ -182,7 +182,7 @@
   );
   /* Matches the row's border-left cell (`transition-colors duration-700`
      in CollegeTable.tsx) — school color research lands live via polling
-     (requirements_agent.py's Stage 1), so the tint should visibly ease in
+     (the research step), so the tint should visibly ease in
      rather than snap the instant --school-accent updates. */
   transition: background-color 700ms ease;
 }

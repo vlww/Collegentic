@@ -244,10 +244,8 @@ export function Progress() {
   const [colleges, setColleges] = useState<College[]>([]);
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
   const [testScoresSubmitted, setTestScoresSubmitted] = useState(false);
-  // Which test and what score — round-trips through Firestore alongside
-  // testScoresSubmitted (see updateTestScores' docstring), but isn't read
-  // by compute_readiness_score: readiness only cares whether scores are
-  // submitted at all, not which test or what number.
+  // Which test and what score: saved alongside testScoresSubmitted, but
+  // readiness only cares whether scores are submitted at all.
   const [testKind, setTestKind] = useState<"SAT" | "ACT">("SAT");
   const [testScore, setTestScore] = useState("");
   const [loaded, setLoaded] = useState(false);

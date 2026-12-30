@@ -25,11 +25,10 @@ interface AddCollegeFormProps {
 }
 
 /**
- * Sends free text straight to the Orchestrator (app/sub_agents/orchestrator_agent.py)
- * — real web research runs synchronously behind this call, so it can take a
- * minute or two per college. The Colleges page polls Firestore for the rows
- * this writes progressively while it waits (see `onLoadingChange`); the
- * Agent Activity page (Milestone 13) has the per-agent detail.
+ * Sends the student's free text to the research pipeline (lib/pipeline.ts),
+ * which can take about a minute per college. The Colleges page polls the
+ * saved results while it runs (see `onLoadingChange`); the Agent Activity
+ * page has the per-step detail.
  */
 export function AddCollegeForm({
   onDone,
@@ -99,7 +98,7 @@ export function AddCollegeForm({
           </Button>
           {loading && (
             <p className="text-xs text-muted-foreground">
-              Real web research is running, this can take a minute or two.
+              Researching official admissions pages, about a minute per college.
             </p>
           )}
         </div>
