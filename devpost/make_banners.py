@@ -82,7 +82,7 @@ h2 {{ font: 500 21px 'Inter'; color: {ink}; margin-top: 10px; }}
 .art svg {{ position: relative; width: 100%; height: 100%; overflow: visible; }}
 </style></head><body>
 <div class="left">
-  <div class="brand"><img src="{logo}"><span class="name mt">Collegentic</span><span class="pill">{num}</span></div>
+  <div class="brand"><img src="{logo}"><span class="name mt">Collegentic</span>{pill}</div>
   <h1 class="mt">{title}</h1>
   <h2>{subtitle}</h2>
 </div>
@@ -213,6 +213,19 @@ SECTIONS = [
     ("banner-limitations", "15", "<span class='o'>Limitations</span>", "What Collegentic can't do yet, stated plainly.", "caution", "Known gaps"),
     ("banner-built-with", "16", "Built <span class='o'>With</span>", "What I built, what I reused, and who to credit.", "stack", "Deployed"),
     ("banner-try-it", "17", "Try It <span class='o'>Yourself</span>", "Live site, one-click demo, or run it locally.", "launch", "Loading demo"),
+]
+
+# README banners: no section numbers.
+SECTIONS += [
+    ("readme-features", "", "<span class='o'>Features</span>", "From a list of college names to a ranked, sourced plan.", "flow", "Plan ready"),
+    ("readme-architecture", "", "<span class='o'>Architecture</span>", "Stateless FastAPI agents, a browser-side data layer.", "agents", "Pipeline"),
+    ("readme-engineering", "", "<span class='o'>Engineering</span>", "Schema-forced tools, source checks, recovery, caching.", "gear", "Systems check"),
+    ("readme-scoring", "", "<span class='o'>Scoring</span>", "Deterministic, explainable priority and readiness.", "growth", "Scored"),
+    ("readme-api", "", "API <span class='o'>Reference</span>", "Six stateless endpoints under /api.", "stack", "Endpoints"),
+    ("readme-testing", "", "<span class='o'>Testing</span>", "pytest, Vitest and Playwright end-to-end runs.", "tests", "Tests passing"),
+    ("readme-setup", "", "Run It <span class='o'>Locally</span>", "A Claude API key, Python and Node.", "launch", "Starting"),
+    ("readme-deploy", "", "<span class='o'>Deployment</span>", "Render for the server, Vercel for the site.", "next", "Deploying"),
+    ("readme-limitations", "", "<span class='o'>Limitations</span>", "Known technical gaps.", "caution", "Known gaps"),
 ]
 
 HERO = f"""<!doctype html><html><head><meta charset="utf-8"><style>
@@ -389,7 +402,8 @@ def main(only=None):
                 ("diagram-pipeline", DIAGRAM, 1200, 600, False)]
         for name, num, title, sub, icon, bar in SECTIONS:
             size = 76 if len(title.replace("<span class='o'>", "").replace("</span>", "")) < 22 else 64
-            html = SECTION_TMPL.format(base=BASE_CSS, navy=NAVY, ink=INK, tint=TINT, logo=LOGO, num=num, size=size,
+            pill = f'<span class="pill">{num}</span>' if num else ""
+            html = SECTION_TMPL.format(base=BASE_CSS, navy=NAVY, ink=INK, tint=TINT, logo=LOGO, pill=pill, size=size,
                                        title=title, subtitle=sub, svg=ICONS[icon], barlabel=bar, js=ANIM_JS)
             jobs.append((name, html, 1200, 300, True))
         for name, html, w, h, animated in jobs:
